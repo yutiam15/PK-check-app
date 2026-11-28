@@ -91,6 +91,10 @@ tfoot td{font-weight:700;background:var(--bg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 .msg{font-size:.84rem;min-height:1.2em}
 details summary{cursor:pointer;font-weight:600}
+.install{position:relative;padding-right:48px!important;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--accent);color:var(--panel);border-radius:10px;padding:12px 14px;font-weight:600}
+.install a,.install button.pri{background:var(--panel);color:var(--accent);border:0;border-radius:6px;padding:8px 14px;font-weight:700;text-decoration:none}
+.install .x{position:absolute;top:8px;right:8px;background:transparent;border:0;color:var(--panel);font-size:1.1rem;padding:2px 8px}
+.install b{font-weight:700}
 @media (max-width:520px){h1{font-size:1.3rem}.part{grid-template-columns:minmax(0,1fr) 90px auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -98,6 +102,7 @@ details summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <div class="wrap">
+<div id="installBar" class="install" hidden></div>
 <header class="top">
   <div>
     <div class="eyebrow">สัญญาแบบปรับราคาได้ · ว 109/2532 · ว 190 · ว 233 (2569)</div>
@@ -466,6 +471,29 @@ render(true);
 
 <script>
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+<script>
+(function(){
+  const bar=document.getElementById("installBar"); let deferred=null;
+  const ua=navigator.userAgent;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const isLine=/\bLine\//i.test(ua), inApp=isLine||/FBAN|FBAV|FB_IAB|Instagram|TikTok|; wv\)/i.test(ua);
+  let closed=false; try{closed=sessionStorage.getItem("kInstallClosed")==="1"}catch(e){}
+  function show(html){ if(closed) return; bar.innerHTML=html+'<button class="x" type="button" aria-label="ปิด">✕</button>'; bar.hidden=false;
+    bar.querySelector(".x").onclick=()=>{bar.hidden=true;closed=true;try{sessionStorage.setItem("kInstallClosed","1")}catch(e){}}; }
+  const self=location.origin+location.pathname;
+  if(standalone) return;
+  if(isLine) show('<span>เปิดจาก LINE ติดตั้งแอปไม่ได้</span><a href="'+self+'?openExternalBrowser=1">เปิดใน '+(isIOS?"Safari":"Chrome")+' เพื่อติดตั้ง</a>');
+  else if(inApp) show('<span>หน้านี้เปิดอยู่ในแอปอื่น ติดตั้งไม่ได้ · กดเมนู ⋯ มุมจอ แล้วเลือก <b>เปิดในเบราว์เซอร์ / Open in Chrome หรือ Safari</b></span>');
+  else if(isIOS) show('<span>ติดตั้งบน iPhone/iPad: กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ▸ เลื่อนลงเลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ▸ กด <b>เพิ่ม</b></span>');
+  else show('<span>ติดตั้งเป็นแอป: กดเมนู <b>⋮</b> ของเบราว์เซอร์ ▸ <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></span>');
+  addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; closed=false;
+    show('<span>ติดตั้ง "ตรวจค่า K" ไว้ในเครื่อง ใช้ได้โดยไม่ต้องต่อเน็ต</span><button class="pri" type="button" id="btnInstall">ติดตั้งแอป</button>');
+    document.getElementById("btnInstall").onclick=async()=>{ deferred.prompt(); const r=await deferred.userChoice; deferred=null;
+      if(r.outcome==="accepted") show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจค่า K" ที่หน้าจอหลัก</span>'); }; });
+  addEventListener("appinstalled",()=>show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจค่า K" ที่หน้าจอหลัก</span>'));
+})();
 </script>
 </body>
 </html>
