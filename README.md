@@ -12,7 +12,5 @@
 
 คำนวณตาม ว 109/2532 และมาตรการ ว 190 / ว 233 ปี 2569 · ผลเป็นร่าง ผู้มีหน้าที่ต้องตรวจและลงนาม และเสนอสำนักงบประมาณเห็นชอบ · ฟอนต์ Sarabun/Kanit ใช้สัญญาอนุญาต SIL Open Font License
 
-## โปรแกรมตรวจสอบ Factor F (โฟลเดอร์ `factor-f/`)
-ลิงก์: https://yutiam15.github.io/PK-check-app/factor-f/ · คู่มือ: https://yutiam15.github.io/PK-check-app/factor-f/manual.html
-
-ตรวจ Factor F ในแบบ ปร.5 เทียบตารางกรมบัญชีกลาง ว 481/2569 (ดอกเบี้ย 6%) และ ว 455/2566 (ดอกเบี้ย 7%) · ติดตั้งเป็นแอปได้แบบเดียวกับโปรแกรมค่า K · ใช้ pdf.js (Apache-2.0, `factor-f/vendor/`) เปิดดูไฟล์สแกน
+## โปรแกรมตรวจสอบ Factor F
+ย้ายไปรีโปของตัวเองแล้ว: https://yutiam15.github.io/PF-check-app/ (ลิงก์เดิม `factor-f/` พาไปที่อยู่ใหม่ให้อัตโนมัติ)
