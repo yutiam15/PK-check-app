@@ -47,6 +47,11 @@ header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;a
 .dev figcaption b{display:inline-block;font-weight:500;white-space:nowrap}
 .dev figcaption span{display:block;font-family:var(--f-body);font-weight:400;font-size:.8rem;color:var(--mute)}
 @media (max-width:520px){header.top{gap:10px 12px}.dev img{width:92px}.dev figcaption{font-size:.78rem;max-width:110px}.dev figcaption span{font-size:.72rem}}
+.bank{display:grid;gap:8px;background:var(--accent-soft);border-radius:8px;padding:12px 14px}
+.bank div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.bank .bk{font-size:.82rem;color:var(--mute);min-width:150px}
+.bank .bv{font-weight:600}
+.bank .acct{font-family:var(--f-num);font-size:1.2rem;letter-spacing:.03em;user-select:all}
 .eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .phead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
@@ -191,6 +196,23 @@ details summary{cursor:pointer;font-weight:600}
   </ul>
   <p class="foot">ผลจากเครื่องนี้เป็นร่างเพื่อตรวจทาน ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ ซึ่งวินิจฉัยเป็นที่สุด</p>
 </section>
+<section class="panel support" aria-labelledby="supportTitle">
+  <div class="phead"><h2 id="supportTitle">สนับสนุนผู้พัฒนา</h2></div>
+  <p class="hint">โปรแกรมนี้ใช้ได้ฟรี หากเห็นว่าเป็นประโยชน์ สามารถโอนเงินเป็นกำลังใจให้ผู้พัฒนาได้ตามจิตศรัทธา</p>
+  <div class="bank">
+    <div><span class="bk">ธนาคาร</span><span class="bv">กรุงไทย สาขาบางปลาสร้อย</span></div>
+    <div><span class="bk">ชื่อบัญชี</span><span class="bv">นายประยุทธ เอี่ยมสร้อย</span></div>
+    <div><span class="bk">เลขที่บัญชี (ออมทรัพย์)</span><span class="bv acct" id="acctNo">228-0-03992-3</span></div>
+  </div>
+  <div class="row"><button id="btnAcct" type="button">คัดลอกเลขบัญชี</button><span class="msg" id="acctMsg" aria-live="polite"></span></div>
+</section>
+<script>
+document.getElementById("btnAcct").addEventListener("click",()=>{
+  const v="2280039923", m=document.getElementById("acctMsg");
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("acctNo"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="เลือกเลขบัญชีไว้แล้ว กดคัดลอกจากเมนูได้เลย"};
+  try{navigator.clipboard.writeText(v).then(()=>m.textContent="คัดลอกเลขบัญชีแล้ว",sel)}catch(e){sel()}
+});
+</script>
 </div>
 
 <script>
