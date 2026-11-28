@@ -40,6 +40,13 @@ h1{font-size:1.6rem} h2{font-size:1.12rem} h3{font-size:.98rem}
 .num,td.n,.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
 header.top p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start}
+.dev{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dev img{width:140px;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.dev figcaption{font-family:var(--f-head);font-weight:500;font-size:.9rem;line-height:1.3;max-width:160px}
+.dev figcaption b{display:inline-block;font-weight:500;white-space:nowrap}
+.dev figcaption span{display:block;font-family:var(--f-body);font-weight:400;font-size:.8rem;color:var(--mute)}
+@media (max-width:520px){header.top{gap:10px 12px}.dev img{width:92px}.dev figcaption{font-size:.78rem;max-width:110px}.dev figcaption span{font-size:.72rem}}
 .eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .phead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
@@ -108,11 +115,15 @@ details summary{cursor:pointer;font-weight:600}
     <div class="eyebrow">สัญญาแบบปรับราคาได้ · ว 109/2532 · ว 190 · ว 233 (2569)</div>
     <h1>โปรแกรมตรวจสอบค่า K</h1>
     <p>กรอกข้อมูลสัญญา สูตร และงวดงาน เครื่องจะหาเดือนฐาน เลือกเกณฑ์ ±2% หรือ ±4% ตามวันส่งงวด ตรวจงวดล่าช้า และคิดเงินเพิ่มหรือเรียกคืนทีละงวด ทศนิยม 3 ตำแหน่งตัดทิ้งทุกขั้น</p>
+    <div class="row" style="margin-top:12px">
+      <button id="btnSample" type="button">โหลดตัวอย่าง</button>
+      <button id="btnClear" type="button">ล้างเป็นสัญญาใหม่</button>
+    </div>
   </div>
-  <div class="row">
-    <button id="btnSample" type="button">โหลดตัวอย่าง</button>
-    <button id="btnClear" type="button">ล้างเป็นสัญญาใหม่</button>
-  </div>
+  <figure class="dev">
+    <img src="icons/developer.jpg" alt="ผอ.ประยุทธ เอี่ยมสร้อย" width="140" height="178">
+    <figcaption><b>ผอ.ประยุทธ</b> <b>เอี่ยมสร้อย</b><span>ผู้พัฒนา</span></figcaption>
+  </figure>
 </header>
 
 <section class="summary" id="summary"></section>
