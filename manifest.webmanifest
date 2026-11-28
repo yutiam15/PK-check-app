@@ -3,6 +3,7 @@
   "short_name": "ตรวจค่า K",
   "description": "ตรวจและคำนวณเงินเพิ่ม/ลดค่า K รายงวด ตาม ว 109/2532 และมาตรการ ว 190 / ว 233 ปี 2569",
   "lang": "th",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
