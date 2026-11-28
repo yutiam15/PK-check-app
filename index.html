@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5f8b">
+<meta name="theme-color" content="#1f2c5c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,19 +18,22 @@
 @font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
 /* Layout: แถบหัวสัญญา → แถบสรุปยอด → แผงทำงานเรียงลงทีละขั้น (สัญญา · สูตร · งวด · รายละเอียด · ดัชนี · รายการตรวจ) */
 :root{
-  --bg:#f3f5f7; --panel:#ffffff; --ink:#18212b; --mute:#5a6673; --line:#d8dee5;
-  --accent:#1f5f8b; --accent-soft:#e3eef6;
-  --up:#1d7a4a; --up-soft:#e2f3e9; --down:#b23a2e; --down-soft:#f8e4e1; --warn:#9a6a00; --warn-soft:#fbf0d4;
+  --bg:#fbf5f6; --panel:#ffffff; --ink:#1c2547; --mute:#6c6478; --line:#eedfe3;
+  --accent:#1f2c5c; --accent-soft:#f9e8ec;
+  --rose:#b05a6c; --pink:#f3c9d3; --navy:#1f2c5c; --navy-2:#34467f; --hero-ink:#ffffff; --hero-mute:#e9d3da;
+  --up:#2f7a57; --up-soft:#e3f2ea; --down:#a8384c; --down-soft:#f9e1e6; --warn:#8f6512; --warn-soft:#fbf0d6;
   --f-head:"Kanit","Sarabun",system-ui,sans-serif; --f-body:"Sarabun",system-ui,sans-serif; --f-num:ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#11161c; --panel:#18202a; --ink:#e6ebf0; --mute:#97a3b0; --line:#2b3642;
-  --accent:#6fb0dc; --accent-soft:#1d3346;
-  --up:#5fcb8f; --up-soft:#173527; --down:#f08a7e; --down-soft:#3d1e1b; --warn:#e8bb52; --warn-soft:#3a2f12; color-scheme:dark}}
+  --bg:#121831; --panel:#1a2142; --ink:#f3eaee; --mute:#b2a9bb; --line:#2f3760;
+  --accent:#f0aebd; --accent-soft:#2f2646;
+  --rose:#e48a9d; --pink:#5a3550; --navy:#151c3b; --navy-2:#2a3567; --hero-ink:#ffffff; --hero-mute:#e2c4ce;
+  --up:#6fcf9b; --up-soft:#173a2b; --down:#f08da0; --down-soft:#43202b; --warn:#e9be5c; --warn-soft:#3a2f12; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11161c; --panel:#18202a; --ink:#e6ebf0; --mute:#97a3b0; --line:#2b3642;
-  --accent:#6fb0dc; --accent-soft:#1d3346;
-  --up:#5fcb8f; --up-soft:#173527; --down:#f08a7e; --down-soft:#3d1e1b; --warn:#e8bb52; --warn-soft:#3a2f12; color-scheme:dark}
+  --bg:#121831; --panel:#1a2142; --ink:#f3eaee; --mute:#b2a9bb; --line:#2f3760;
+  --accent:#f0aebd; --accent-soft:#2f2646;
+  --rose:#e48a9d; --pink:#5a3550; --navy:#151c3b; --navy-2:#2a3567; --hero-ink:#ffffff; --hero-mute:#e2c4ce;
+  --up:#6fcf9b; --up-soft:#173a2b; --down:#f08da0; --down-soft:#43202b; --warn:#e9be5c; --warn-soft:#3a2f12; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
@@ -115,6 +118,36 @@ details summary{cursor:pointer;font-weight:600}
 .install b{font-weight:700}
 @media (max-width:520px){h1{font-size:1.3rem}.part{grid-template-columns:minmax(0,1fr) 90px auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ธีม ขาว · ชมพู · แดงกุหลาบหม่น · กรมท่า */
+body{background:var(--bg);background-image:radial-gradient(circle at 100% 0,var(--accent-soft) 0,transparent 420px)}
+header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--hero-ink);border-radius:16px;padding:24px clamp(18px,4vw,32px);position:relative;overflow:hidden;box-shadow:0 10px 30px -18px var(--navy)}
+header.top::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--rose);opacity:.35;pointer-events:none}
+header.top::before{content:"";position:absolute;right:60px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:var(--pink);opacity:.25;pointer-events:none}
+header.top > *{position:relative;z-index:1}
+header.top h1{color:var(--hero-ink);font-size:clamp(1.5rem,4vw,2rem)}
+header.top p{color:var(--hero-mute)}
+header.top .eyebrow{color:#f3c9d3}
+header.top button{background:#ffffff;color:#1f2c5c;border-color:#ffffff;font-weight:600}
+header.top .manbtn{background:transparent;color:#ffffff;border-color:#f3c9d3}
+.panel{border-color:var(--line);border-radius:14px;box-shadow:0 6px 20px -16px var(--navy)}
+.panel h2{color:var(--ink)}
+.phead .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#ffffff;font-size:.8rem;font-weight:600;margin-right:10px;vertical-align:2px}
+.tile{border-radius:14px;border-color:var(--line)}
+.tile.main{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose);background:linear-gradient(160deg,var(--panel) 55%,var(--accent-soft))}
+.base{background:var(--accent-soft);border-left:4px solid var(--rose)}
+.c-info{background:var(--accent-soft);color:var(--rose)}
+button.pri{background:var(--rose);border-color:var(--rose);color:#ffffff}
+th{background:var(--accent-soft);color:var(--ink)}
+tbody tr.sel{background:var(--accent-soft)}
+.install{background:var(--rose)}
+.install a,.install button.pri{color:var(--rose)}
+.support{background:linear-gradient(150deg,var(--panel) 40%,var(--accent-soft));border-color:var(--pink)}
+.bank{background:var(--panel);border:1px solid var(--pink);border-left:4px solid var(--rose)}
+.bank .acct{color:var(--accent)}
+.dev img{border:3px solid var(--panel);box-shadow:0 0 0 2px var(--rose)}
+.dev .manlink{color:var(--rose);border-color:var(--rose)}
+.foot{border-top-color:var(--pink)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline-color:var(--rose)}
 </style>
 
 </head>

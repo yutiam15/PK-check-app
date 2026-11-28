@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5f8b">
+<meta name="theme-color" content="#1f2c5c">
 <title>คู่มือ โปรแกรมตรวจสอบค่า K</title>
 <link rel="icon" href="icons/icon-192.png">
 <style>
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
 @font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
-:root{--bg:#f3f5f7;--panel:#fff;--ink:#18212b;--mute:#5a6673;--line:#d8dee5;--accent:#1f5f8b;--soft:#e3eef6}
-@media (prefers-color-scheme:dark){:root{--bg:#11161c;--panel:#18202a;--ink:#e6ebf0;--mute:#97a3b0;--line:#2b3642;--accent:#6fb0dc;--soft:#1d3346;color-scheme:dark}}
+:root{--bg:#fbf5f6;--panel:#fff;--ink:#1c2547;--mute:#6c6478;--line:#eedfe3;--accent:#b05a6c;--soft:#f9e8ec;--navy:#1f2c5c;--navy-2:#34467f}
+@media (prefers-color-scheme:dark){:root{--bg:#121831;--panel:#1a2142;--ink:#f3eaee;--mute:#b2a9bb;--line:#2f3760;--accent:#e48a9d;--soft:#2f2646;--navy:#151c3b;--navy-2:#2a3567;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Sarabun",system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
 .wrap{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px clamp(16px,4vw,40px)}
@@ -36,6 +36,12 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 .steps .hl{border:2px solid var(--accent);background:var(--soft)}
 .formula{font-family:ui-serif,Georgia,serif;font-size:1.1rem;text-align:center;background:var(--bg);border-radius:8px;padding:10px}
 .foot{margin-top:32px;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);padding-top:12px}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:12px;padding:18px 20px}
+.top h1{color:#fff}.top .by{color:#e9d3da}
+.back{background:#fff;color:#1f2c5c}
+h2{border-top-color:var(--soft)}h2,h3{color:var(--ink)}
+th{background:var(--soft);color:var(--ink)}
+.steps .hl{border-color:var(--accent)}
 </style>
 </head>
 <body>
