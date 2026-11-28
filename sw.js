@@ -1,5 +1,5 @@
 // เก็บไฟล์โปรแกรมไว้ในเครื่อง เพื่อเปิดใช้ได้โดยไม่ต้องต่อเน็ต
-const CACHE = "kcheck-v16";
+const CACHE = "kcheck-v17";
 const FILES = ["./", "./index.html", "./manual.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/developer.jpg", "./icons/icon.svg", "./icons/icon-512.png", "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png",
   "./fonts/Sarabun-Regular.ttf", "./fonts/Sarabun-Bold.ttf", "./fonts/Kanit-Medium.ttf"];
