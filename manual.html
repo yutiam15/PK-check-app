@@ -3,50 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f2c5c">
+<meta name="theme-color" content="#8B1E24">
 <title>คู่มือ โปรแกรมตรวจสอบค่า K</title>
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icons/icon-192.png">
 <style>
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
-@font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
-:root{--bg:#fbf5f6;--panel:#fff;--ink:#1c2547;--mute:#6c6478;--line:#eedfe3;--accent:#b05a6c;--soft:#f9e8ec;--navy:#1f2c5c;--navy-2:#34467f}
-@media (prefers-color-scheme:dark){:root{--bg:#121831;--panel:#1a2142;--ink:#f3eaee;--mute:#b2a9bb;--line:#2f3760;--accent:#e48a9d;--soft:#2f2646;--navy:#151c3b;--navy-2:#2a3567;color-scheme:dark}}
+/* SAO Digital Audit & Good Governance · คู่มือ ใช้สีชุดเดียวกับหน้าโปรแกรม */
+:root{--primary:#8B1E24;--primary-dark:#64151A;--gold:#C5A059;--ivory:#F8F5ED;--card:#FFFFFF;--text:#26364A;--text-2:#64748B;--border:#E4DCC9;--gold-soft:#F4ECDA;--th-bg:#26364A;--th-ink:#FFFFFF;--hero-bg:#8B1E24;--hero-deep:#64151A;--hero-mute:#F0DCD5;
+  --f-body:"Sarabun","Noto Sans Thai",system-ui,sans-serif;--f-num:"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--f-mono:ui-monospace,"SF Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#E3858A;--gold:#D4B373;--ivory:#141A24;--card:#1C2431;--text:#ECE6DA;--text-2:#A3AEBE;--border:#334054;--gold-soft:#2C2818;--th-bg:#2A3547;--th-ink:#ECE6DA;--hero-bg:#7A1B20;--hero-deep:#4E1014;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Sarabun",system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
-.wrap{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px clamp(16px,4vw,40px)}
-h1,h2,h3{font-family:"Kanit","Sarabun",sans-serif;font-weight:500;line-height:1.35;text-wrap:balance}
-h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.3rem;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)} h3{font-size:1.08rem;margin:24px 0 6px}
-a{color:var(--accent)}
-.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:16px}
-.back{display:inline-block;background:var(--accent);color:var(--panel);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:8px}
-.by{color:var(--mute);font-size:.92rem;margin:0}
-.toc{background:var(--soft);border-radius:10px;padding:12px 16px;margin:16px 0;list-style:none}
-.toc li{margin:2px 0}
-.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+body{margin:0;background:var(--ivory);color:var(--text);font:16px/1.75 var(--f-body);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-body);font-weight:700;line-height:1.35;text-wrap:balance;color:var(--text)}
+h1{font-size:clamp(1.3rem,5vw,1.8rem);margin:0;color:#FFFFFF}
+h2{font-size:1.25rem;margin:32px 0 10px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold);flex:none}
+h3{font-size:1.06rem;margin:22px 0 6px;color:var(--primary)}
+a{color:var(--primary)}
+.top{background:var(--hero-bg);color:#FFFFFF;border-radius:14px;border-bottom:3px solid var(--gold);padding:20px 18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.top::before{content:"";position:absolute;left:18px;right:18px;top:10px;height:1px;background:var(--gold);opacity:.55}
+.brand{display:flex;gap:12px;align-items:center;padding-top:6px}
+.logo{width:48px;height:48px;flex:none;border-radius:12px;background:var(--hero-deep);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.logo svg{width:28px;height:28px}
+.code{font-family:var(--f-num);font-size:.7rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.by{color:var(--hero-mute);font-size:.9rem;margin:0}
+.back{display:inline-flex;align-items:center;min-height:44px;background:#FFFFFF;color:#8B1E24;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:10px;align-self:flex-start}
+.doc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px clamp(14px,4vw,36px);box-shadow:0 1px 2px rgba(38,54,74,.05),0 6px 18px -12px rgba(38,54,74,.25)}
+.toc{background:var(--gold-soft);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px}
+.toc a{display:flex;align-items:center;min-height:40px;text-decoration:none;font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--border);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
-th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--bg);color:var(--mute);font-weight:600} tr:last-child td{border-bottom:0}
-code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.85em}
-code{background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto} pre code{background:none;padding:0}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);color:var(--th-ink);font-weight:700}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--ivory) 55%,transparent)} tr:last-child td{border-bottom:0}
+code,pre{font-family:var(--f-mono);font-size:.85em}
+code{background:var(--gold-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--ivory);border:1px solid var(--border);border-left:4px solid var(--th-bg);border-radius:8px;padding:10px;overflow-x:auto}pre code{background:none;padding:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
-.steps div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
-.steps b{font-family:"Kanit",sans-serif;font-weight:500;font-size:1rem}
-.steps .hl{border:2px solid var(--accent);background:var(--soft)}
-.formula{font-family:ui-serif,Georgia,serif;font-size:1.1rem;text-align:center;background:var(--bg);border-radius:8px;padding:10px}
-.foot{margin-top:32px;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);padding-top:12px}
-.top{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:12px;padding:18px 20px}
-.top h1{color:#fff}.top .by{color:#e9d3da}
-.back{background:#fff;color:#1f2c5c}
-h2{border-top-color:var(--soft)}h2,h3{color:var(--ink)}
-th{background:var(--soft);color:var(--ink)}
-.steps .hl{border-color:var(--accent)}
+.steps div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem;background:var(--card)}
+.steps b{font-weight:700;color:var(--primary)}
+.steps .hl{border:2px solid var(--gold);background:var(--gold-soft)}
+.formula{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:1.08rem;text-align:center;background:var(--ivory);border:1px solid var(--border);border-radius:10px;padding:10px}
+.draft{background:#FBF1E4;color:#B45309;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-weight:600;margin:18px 0 0}
+@media (prefers-color-scheme:dark){.draft{background:#33240F;color:#F59E0B}}
+.app-foot{background:var(--hero-deep);color:var(--hero-mute);border-radius:14px;border-top:3px solid var(--gold);padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.app-foot b{display:block;color:#FFFFFF}.app-foot .tag{font-family:var(--f-num);font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.app-foot .ver{font-family:var(--f-num);font-size:.76rem}
+.app-foot .fb{display:flex;gap:12px;align-items:center}.app-foot .logo{width:40px;height:40px}.app-foot .logo svg{width:22px;height:22px}
+@media (min-width:640px){.top{padding:24px 26px;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}.top::before{left:26px;right:26px}.back{align-self:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div><h1>คู่มือการใช้งาน โปรแกรมตรวจสอบค่า K</h1><p class="by">ผู้พัฒนา ผอ.ประยุทธ เอี่ยมสร้อย · ปรับปรุง 28 พ.ย. 2569</p></div><a class="back" href="./">← กลับไปที่โปรแกรม</a></div>
+<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="code">PK CHECK APP · USER MANUAL</div><h1>คู่มือการใช้งาน โปรแกรมตรวจสอบค่า K</h1><p class="by">DIGITAL AUDIT &amp; GOOD GOVERNANCE · ปรับปรุง 28 พ.ย. 2569</p></div></div><a class="back" href="./">← กลับไปที่โปรแกรม</a></header>
+<div class="doc">
 <ul class="toc"><li><a href="#เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</a></li><li><a href="#การเปดและตดตง">2. การเปิดและติดตั้ง</a></li><li><a href="#ภาพรวมหนาจอ">3. ภาพรวมหน้าจอ</a></li><li><a href="#ขนตอนใชงานทละขน">4. ขั้นตอนใช้งานทีละขั้น</a></li><li><a href="#ตวอยางการคำนวณ">5. ตัวอย่างการคำนวณ</a></li><li><a href="#หลกการคำนวณ">6. หลักการคำนวณ</a></li><li><a href="#การเกบขอมลและคดลอกไป-excel">7. การเก็บข้อมูลและคัดลอกไป Excel</a></li><li><a href="#ปญหาทพบบอยและวธแก">8. ปัญหาที่พบบ่อยและวิธีแก้</a></li><li><a href="#ขอจำกดและขอควรระวง">9. ข้อจำกัดและข้อควรระวัง</a></li></ul>
 <h2 id="เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</h2>
 <p>โปรแกรมตรวจสอบค่า K ใช้คำนวณเงินเพิ่มหรือเงินเรียกคืนค่างานก่อสร้างรายงวด
@@ -104,7 +117,7 @@ th{background:var(--soft);color:var(--ink)}
 href="https://yutiam15.github.io/PK-check-app/">yutiam15.github.io/PK-check-app</a>
 ใช้ได้ทันทีในเบราว์เซอร์ ถ้าติดตั้งเป็นแอปจะได้ไอคอน “ตรวจสอบค่า K” บนหน้าจอ
 และใช้ได้โดยไม่ต้องต่อเน็ตหลังเปิดครั้งแรก</p>
-<p>เมื่อเปิดลิงก์ จะมีแถบสีน้ำเงินบนสุดของหน้า บอกวิธีติดตั้งตามเครื่องและเบราว์เซอร์ที่ใช้อยู่
+<p>เมื่อเปิดลิงก์ จะมีแถบสีกรมท่าบนสุดของหน้า บอกวิธีติดตั้งตามเครื่องและเบราว์เซอร์ที่ใช้อยู่
 กด ✕ เพื่อปิดแถบได้</p>
 <div class="tw"><table>
 <colgroup>
@@ -120,7 +133,7 @@ href="https://yutiam15.github.io/PK-check-app/">yutiam15.github.io/PK-check-app<
 <tbody>
 <tr class="odd">
 <td>Android · Chrome (แนะนำ)</td>
-<td>กดปุ่ม <strong>ติดตั้งแอป</strong> ในแถบสีน้ำเงิน หรือเมนู ⋮ ▸ ติดตั้งแอป</td>
+<td>กดปุ่ม <strong>ติดตั้งแอป</strong> ในแถบสีกรมท่า หรือเมนู ⋮ ▸ ติดตั้งแอป</td>
 </tr>
 <tr class="even">
 <td>Android · Samsung Internet</td>
@@ -170,19 +183,19 @@ Chrome</strong> แล้วติดตั้ง หรือเมนู ≡ �
 </thead>
 <tbody>
 <tr class="odd">
-<td>แถบติดตั้ง (สีน้ำเงิน)</td>
+<td>แถบติดตั้ง (สีกรมท่า)</td>
 <td>วิธีติดตั้งตามเครื่อง</td>
 <td>กดติดตั้ง หรือ ✕ ปิด</td>
 </tr>
 <tr class="even">
 <td>ส่วนหัว</td>
-<td>ชื่อโปรแกรม ปุ่มคู่มือการใช้งาน</td>
+<td>ชื่อโปรแกรม PK CHECK APP บนพื้นแดงเลือดหมู ปุ่มคู่มือการใช้งาน</td>
 <td>กด <strong>โหลดตัวอย่าง</strong> หรือ
 <strong>ล้างเป็นสัญญาใหม่</strong></td>
 </tr>
 <tr class="odd">
-<td>แถบสรุป</td>
-<td>ยอดสุทธิ ยอด ±4% เงินเรียกคืน กำหนดยื่น</td>
+<td>ผลการคำนวณ</td>
+<td>ยอดสุทธิตัวใหญ่ ยอด ±4% เงินเรียกคืน กำหนดยื่น พร้อมเครื่องหมาย + / − ป้ายสถานะ และข้อความเตือนว่าเป็นร่าง</td>
 <td>อ่านผล</td>
 </tr>
 <tr class="even">
@@ -219,6 +232,11 @@ Chrome</strong> แล้วติดตั้ง หรือเมนู ≡ �
 <td>สนับสนุนผู้พัฒนา</td>
 <td>ภาพและชื่อผู้พัฒนา ลิงก์คู่มือ เลขบัญชีสำหรับโอนตามจิตศรัทธา</td>
 <td>กด <strong>คัดลอกเลขบัญชี</strong></td>
+</tr>
+<tr>
+<td>ส่วนท้าย</td>
+<td>ชื่อผู้พัฒนา ลิงก์คู่มือ เวอร์ชันโปรแกรม และช่วงดัชนีที่มีในเครื่อง</td>
+<td>กดลิงก์คู่มือ</td>
 </tr>
 </tbody>
 </table></div>
@@ -365,7 +383,7 @@ It/Io + 0.10 Ct/Co + 0.40 Mt/Mo + 0.10 St/So</li>
 <tr class="odd">
 <td>ผล</td>
 <td>โปรแกรม</td>
-<td>เพิ่ม (เขียว) · เรียกคืน (แดง) · ไม่เกินเกณฑ์ (เทา) ·
+<td>▲ เงินเพิ่ม (เขียว) · ▼ เงินลด (เรียกคืน) (แดง) · ● ไม่ต้องปรับราคา (กรมท่า) ·
 หรือป้ายเหลืองบอกข้อมูลที่ขาด</td>
 </tr>
 </tbody>
@@ -707,7 +725,9 @@ Build (ดัชนีฐาน 28 วันก่อนยื่นซอง) �
 ไม่ใช้กับสัญญาปัจจุบัน โปรแกรมไม่ได้ใส่ไว้</li>
 </ul>
 
-<p class="foot">ผลจากโปรแกรมเป็นร่างเพื่อตรวจทาน ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ</p>
+<p class="draft">ผลการคำนวณเป็นร่าง โปรดสอบทานความถูกต้องก่อนนำไปใช้จริง ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ</p>
+</div>
+<footer class="app-foot"><div class="fb"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div><div class="ver">เวอร์ชัน 2569.11.28 · kcheck-v16 · ปรับปรุง 28 พ.ย. 2569</div></footer>
 </div>
 </body>
 </html>
