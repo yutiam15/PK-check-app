@@ -54,6 +54,10 @@ header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;a
 .bank .acct{font-family:var(--f-num);font-size:1.2rem;letter-spacing:.03em;user-select:all}
 .dev .manlink{display:inline-block;margin-top:2px;font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:3px 12px}
 .dev .manlink:hover{background:var(--accent-soft)}
+.support-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:start}
+.support-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.manbtn{font-size:.88rem;border-radius:6px;border:1px solid var(--accent);color:var(--accent);background:var(--panel);padding:6px 12px;text-decoration:none;font-weight:600}
+@media (max-width:520px){.support-row{gap:12px}.bank .bk{min-width:0;width:100%}}
 .eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .phead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
@@ -125,13 +129,9 @@ details summary{cursor:pointer;font-weight:600}
     <div class="row" style="margin-top:12px">
       <button id="btnSample" type="button">โหลดตัวอย่าง</button>
       <button id="btnClear" type="button">ล้างเป็นสัญญาใหม่</button>
+      <a class="manbtn" href="manual.html">คู่มือการใช้งาน</a>
     </div>
   </div>
-  <figure class="dev">
-    <img src="icons/developer.jpg" alt="ผอ.ประยุทธ เอี่ยมสร้อย" width="140" height="178">
-    <figcaption><b>ผอ.ประยุทธ</b> <b>เอี่ยมสร้อย</b><span>ผู้พัฒนา</span></figcaption>
-    <a class="manlink" href="manual.html">คู่มือการใช้งาน</a>
-  </figure>
 </header>
 
 <section class="summary" id="summary"></section>
@@ -201,6 +201,13 @@ details summary{cursor:pointer;font-weight:600}
 </section>
 <section class="panel support" aria-labelledby="supportTitle">
   <div class="phead"><h2 id="supportTitle">สนับสนุนผู้พัฒนา</h2></div>
+  <div class="support-row">
+    <figure class="dev">
+    <img src="icons/developer.jpg" alt="ผอ.ประยุทธ เอี่ยมสร้อย" width="140" height="178">
+    <figcaption><b>ผอ.ประยุทธ</b> <b>เอี่ยมสร้อย</b><span>ผู้พัฒนา</span></figcaption>
+    <a class="manlink" href="manual.html">คู่มือการใช้งาน</a>
+  </figure>
+    <div class="support-info">
   <p class="hint">โปรแกรมนี้ใช้ได้ฟรี หากเห็นว่าเป็นประโยชน์ สามารถโอนเงินเป็นกำลังใจให้ผู้พัฒนาได้ตามจิตศรัทธา</p>
   <div class="bank">
     <div><span class="bk">ธนาคาร</span><span class="bv">กรุงไทย สาขาบางปลาสร้อย</span></div>
@@ -208,6 +215,8 @@ details summary{cursor:pointer;font-weight:600}
     <div><span class="bk">เลขที่บัญชี (ออมทรัพย์)</span><span class="bv acct" id="acctNo">228-0-03992-3</span></div>
   </div>
   <div class="row"><button id="btnAcct" type="button">คัดลอกเลขบัญชี</button><span class="msg" id="acctMsg" aria-live="polite"></span></div>
+    </div>
+  </div>
 </section>
 <script>
 document.getElementById("btnAcct").addEventListener("click",()=>{
