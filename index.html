@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ตรวจค่า K">
+<title>เครื่องตรวจค่า K</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Kanit";src:url(fonts/Kanit-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
+/* Layout: แถบหัวสัญญา → แถบสรุปยอด → แผงทำงานเรียงลงทีละขั้น (สัญญา · สูตร · งวด · รายละเอียด · ดัชนี · รายการตรวจ) */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --ink:#18212b; --mute:#5a6673; --line:#d8dee5;
+  --accent:#1f5f8b; --accent-soft:#e3eef6;
+  --up:#1d7a4a; --up-soft:#e2f3e9; --down:#b23a2e; --down-soft:#f8e4e1; --warn:#9a6a00; --warn-soft:#fbf0d4;
+  --f-head:"Kanit","Sarabun",system-ui,sans-serif; --f-body:"Sarabun",system-ui,sans-serif; --f-num:ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --panel:#18202a; --ink:#e6ebf0; --mute:#97a3b0; --line:#2b3642;
+  --accent:#6fb0dc; --accent-soft:#1d3346;
+  --up:#5fcb8f; --up-soft:#173527; --down:#f08a7e; --down-soft:#3d1e1b; --warn:#e8bb52; --warn-soft:#3a2f12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --panel:#18202a; --ink:#e6ebf0; --mute:#97a3b0; --line:#2b3642;
+  --accent:#6fb0dc; --accent-soft:#1d3346;
+  --up:#5fcb8f; --up-soft:#173527; --down:#f08a7e; --down-soft:#3d1e1b; --warn:#e8bb52; --warn-soft:#3a2f12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:1.6rem} h2{font-size:1.12rem} h3{font-size:.98rem}
+.num,td.n,.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header.top p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.phead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.phead .step{font-family:var(--f-num);color:var(--mute);font-size:.8rem;margin-right:8px}
+.hint{color:var(--mute);font-size:.86rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--mute);min-width:0}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=checkbox]{width:auto}
+textarea{font-family:var(--f-num);font-size:.8rem;width:100%;min-height:90px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+button{font:inherit;font-size:.88rem;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:600}
+button.ghost{border-color:transparent;color:var(--mute);padding:4px 8px}
+button.ghost:hover{color:var(--down)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.c-up{background:var(--up-soft);color:var(--up)} .c-down{background:var(--down-soft);color:var(--down)}
+.c-warn{background:var(--warn-soft);color:var(--warn)} .c-info{background:var(--accent-soft);color:var(--accent)} .c-mute{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.base{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.base b{font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:.8rem;color:var(--mute)} .tile .v{font-family:var(--f-num);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.78rem;color:var(--mute)}
+.tile.main{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.v.up{color:var(--up)} .v.down{color:var(--down)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+th{font-weight:600;color:var(--mute);background:var(--bg);font-size:.8rem;position:sticky;top:0}
+td.n,th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+tbody tr.sel{background:var(--accent-soft)}
+tbody tr.click{cursor:pointer}
+td input,td select{padding:4px 6px;font-size:.86rem}
+td input.amt{width:130px;text-align:right;font-family:var(--f-num)}
+td input[type=date]{width:150px}
+tfoot td{font-weight:700;background:var(--bg)}
+.grp{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center}
+.part .fdesc{font-size:.78rem;color:var(--mute);grid-column:1/-1;margin-top:-4px}
+.calc{font-family:var(--f-num);font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;white-space:pre;line-height:1.6;margin:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px 18px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem}
+.checks input{margin-top:4px}
+.notes{margin:0;padding-left:18px;font-size:.86rem;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.foot{font-size:.82rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.msg{font-size:.84rem;min-height:1.2em}
+details summary{cursor:pointer;font-weight:600}
+@media (max-width:520px){h1{font-size:1.3rem}.part{grid-template-columns:minmax(0,1fr) 90px auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">สัญญาแบบปรับราคาได้ · ว 109/2532 · ว 190 · ว 233 (2569)</div>
+    <h1>เครื่องตรวจค่า K</h1>
+    <p>กรอกข้อมูลสัญญา สูตร และงวดงาน เครื่องจะหาเดือนฐาน เลือกเกณฑ์ ±2% หรือ ±4% ตามวันส่งงวด ตรวจงวดล่าช้า และคิดเงินเพิ่มหรือเรียกคืนทีละงวด ทศนิยม 3 ตำแหน่งตัดทิ้งทุกขั้น</p>
+  </div>
+  <div class="row">
+    <button id="btnSample" type="button">โหลดตัวอย่าง</button>
+    <button id="btnClear" type="button">ล้างเป็นสัญญาใหม่</button>
+  </div>
+</header>
+
+<section class="summary" id="summary"></section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">1</span>ข้อมูลสัญญา</h2><span class="hint">วันที่กรอกเป็นปฏิทินของเครื่อง แสดงผลเป็น พ.ศ.</span></div>
+  <div class="grid">
+    <label class="f">ชื่อ/เลขที่สัญญา<input id="c_name" type="text"></label>
+    <label class="f">วิธีจัดจ้าง
+      <select id="c_method">
+        <option value="e-bidding">e-bidding (วันเสนอราคา)</option>
+        <option value="e-market">e-market (วันเสนอราคา)</option>
+        <option value="สอบราคา">สอบราคา (วันเปิดซองข้อเสนอ)</option>
+        <option value="คัดเลือก">คัดเลือก (วันยื่นซองข้อเสนอ)</option>
+        <option value="เฉพาะเจาะจง">เฉพาะเจาะจง (วันยื่นข้อเสนอราคา)</option>
+      </select></label>
+    <label class="f">วันเปิดซอง / วันต่อรองราคาที่ยุติ<input id="c_bid" type="date"></label>
+    <label class="f">วันเห็นชอบราคากลาง<input id="c_approve" type="date"></label>
+    <label class="f">วันลงนามสัญญา<input id="c_sign" type="date"></label>
+    <label class="f">วันครบกำหนดตามสัญญา (รวมขยายเวลาแล้ว)<input id="c_due" type="date"></label>
+  </div>
+  <label class="row" style="font-size:.88rem"><input id="c_had4" type="checkbox"> ผู้รับจ้างเคยได้รับเงินค่า K ตามเกณฑ์ ±4% แล้ว (ยื่นขอเฉพาะส่วนต่างตาม ว 233 ข้อ 2)</label>
+  <div class="base" id="baseBox"></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">2</span>กลุ่มงานและสูตรตามสัญญา</h2>
+    <button id="btnAddGroup" type="button">+ เพิ่มกลุ่มงาน</button></div>
+  <p class="hint">งานหลายประเภทต้องแยกค่างานตามสูตร ใส่สัดส่วนของแต่ละสูตรในกลุ่มให้รวมได้ 100% · ครุภัณฑ์ ค่ารื้อถอน และไฟฟ้า/ประปาภายในบริเวณไม่คิดค่า K ให้หักออกจากค่างานก่อน</p>
+  <div class="two" id="groups"></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">3</span>งวดงานและผลค่า K</h2>
+    <div class="row"><button id="btnAddRow" type="button">+ เพิ่มงวด</button><button id="btnCopy" type="button">คัดลอกตารางไปวาง Excel</button></div></div>
+  <p class="hint">คลิกแถวเพื่อดูการคำนวณทีละบรรทัด · ช่อง "ผิดผู้รับจ้าง" ใช้เมื่อส่งหลังวันครบกำหนดและไม่ได้ขยายเวลาหรืองดค่าปรับ (ใช้ K ที่น้อยกว่า ตาม ว 109 ค ข้อ 5)</p>
+  <div class="tscroll"><table id="tbl"></table></div>
+  <div class="msg" id="copyMsg" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">4</span>รายละเอียดการคำนวณ</h2><span class="hint" id="detailTitle"></span></div>
+  <pre class="calc" id="detail"></pre>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">5</span>ตารางดัชนีราคา</h2><span class="hint" id="idxRange"></span></div>
+  <p class="hint">ดัชนีชุดนี้มาจากแฟ้ม <span class="mono">work/k-index/k-index.csv</span> ของผู้เรียน (ฐาน 2530 = 100) ยังไม่ได้เทียบกับเว็บ สนค. โดยตรง ใช้ฐานเดียวกันทั้งเดือน o และ t เสมอ · เดือนที่ไม่มีในตาราง เครื่องจะไม่คำนวณและแจ้งให้เติม</p>
+  <details>
+    <summary>เพิ่มหรือแก้ดัชนีรายเดือน</summary>
+    <p class="hint">วางทีละบรรทัดตามรูปแบบ <span class="mono">เดือน(พ.ศ.),I,C,M,S,G,A,E,F,AC,PVC,GIP,PE,W</span> เช่น <span class="mono">2569-11,288.0,213.0,...</span> เดือนที่ซ้ำจะแทนค่าเดิม</p>
+    <textarea id="idxPaste" aria-label="วางดัชนี"></textarea>
+    <div class="row"><button id="btnIdx" class="pri" type="button">บันทึกดัชนี</button><button id="btnIdxReset" type="button">กลับเป็นชุดเดิมของแฟ้ม</button><span class="msg" id="idxMsg" aria-live="polite"></span></div>
+  </details>
+  <div class="tscroll" style="max-height:340px"><table id="idxTbl"></table></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2><span class="step">6</span>รายการตรวจสัญญา</h2><span class="hint">ติ๊กเก็บไว้ในเบราว์เซอร์นี้</span></div>
+  <div class="checks" id="checks"></div>
+  <h3>ข้อควรระวัง</h3>
+  <ul class="notes">
+    <li>มาตรการ ±2% ใช้กับงวดที่<b>ส่งมอบ</b> 28 ก.พ.–30 ก.ย. 2569 และเดือนฐานตามวันเห็นชอบราคากลางใช้กับสัญญาที่<b>ลงนาม</b>ในช่วงเดียวกัน ทั้งสองข้อใช้แยกกันได้</li>
+    <li>ยื่นขอตามมาตรการ ±2% ต่อหน่วยงานคู่สัญญาภายใน <b>29 ธ.ค. 2569</b> พ้นกำหนดถือว่าสละสิทธิ์ · การเรียกร้องตามสัญญาเดิมยังนับ 90 วันจากงวดสุดท้าย</li>
+    <li>ห้ามใช้มาตรการปี 2551 และ 2553 กับสัญญาปัจจุบัน · อินโฟกราฟิกของบุคคลที่สามไม่ใช่แหล่งอ้างอิง</li>
+    <li>ดัชนีที่ควรตรวจซ้ำ: AC และ E เดือน ก.ค. 2567 กระโดด · PE เดือน ก.พ. 2567 +7.5%</li>
+    <li>ค่าปรับ ค่าเสียหาย และยอดจ่ายเกินมูลค่างาน (ปร.6) ต้องหักกลบก่อนจ่ายเงินจริง</li>
+  </ul>
+  <p class="foot">ผลจากเครื่องนี้เป็นร่างเพื่อตรวจทาน ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ ซึ่งวินิจฉัยเป็นที่สุด · คำนวณตามทักษะ k-escalation ของผู้เรียน</p>
+</section>
+</div>
+
+<script>
+"use strict";
+const KEYS=["I","C","M","S","G","A","E","F","AC","PVC","GIP","PE","W"];
+const BASE_IDX={"2567-01":[274.8,202.8,315.7,266.9,418.6,479.3,389.4,513.7,166.1,152.8,439.2,265.5,344.9],"2567-02":[275.4,202.8,316.0,265.5,418.7,467.9,389.4,512.7,166.1,152.8,439.2,285.4,344.9],"2567-03":[275.5,203.0,316.7,265.9,418.7,489.1,397.9,513.1,166.1,152.8,441.9,285.4,344.9],"2567-04":[277.8,201.6,316.6,267.1,416.1,510.4,397.9,524.6,166.1,152.8,441.9,285.4,344.9],"2567-05":[279.5,201.4,318.9,270.2,418.2,539.4,397.9,540.6,166.1,150.8,441.9,285.4,344.9],"2567-06":[278.7,201.6,319.6,272.3,419.9,542.7,397.9,562.8,166.1,150.8,441.9,285.4,344.9],"2567-07":[279.2,201.5,319.2,270.3,419.4,542.7,415.6,562.6,210.7,150.8,430.9,285.4,344.9],"2567-08":[279.4,201.8,321.5,263.7,414.8,588.1,415.6,562.2,210.7,150.8,426.9,279.2,344.9],"2567-09":[279.1,200.7,321.8,261.2,409.3,632.7,415.6,562.2,210.7,150.8,426.9,279.2,356.4],"2567-10":[279.0,200.3,321.9,260.3,403.0,632.8,415.6,562.2,210.7,150.8,426.9,279.2,356.4],"2567-11":[278.6,200.7,321.2,257.5,394.5,612.4,415.6,561.8,210.7,150.8,426.9,279.2,356.4],"2567-12":[278.1,200.7,320.8,252.0,387.9,603.7,415.6,560.9,210.7,150.8,426.9,279.2,356.4],"2568-01":[278.4,199.5,320.4,253.5,387.9,600.9,416.2,560.9,210.7,150.8,414.9,279.2,356.4],"2568-02":[278.3,199.8,320.0,251.9,389.7,602.7,416.2,560.9,210.7,150.8,402.9,279.2,356.4],"2568-03":[277.8,205.5,320.7,254.4,385.0,620.1,416.2,558.6,210.7,150.8,415.4,279.2,356.4],"2568-04":[277.2,209.9,320.4,256.5,383.0,611.9,416.2,553.0,208.6,150.8,415.5,279.2,356.4],"2568-05":[277.9,210.9,320.4,257.9,383.0,616.3,416.2,551.4,208.6,150.8,415.5,279.2,356.4],"2568-06":[278.0,210.7,321.0,261.3,379.7,605.0,416.2,548.5,208.6,150.8,415.5,279.2,356.4],"2568-07":[277.2,211.3,320.9,261.7,373.5,580.0,416.2,548.5,208.6,150.8,415.5,279.2,356.4],"2568-08":[277.2,211.9,321.0,261.2,374.5,579.8,416.2,548.5,208.6,150.8,407.1,279.2,356.4],"2568-09":[277.1,211.7,320.5,262.0,372.8,573.4,416.2,548.5,208.6,150.8,407.1,279.2,356.4],"2568-10":[276.8,214.0,320.0,259.6,362.8,572.6,416.2,520.0,208.6,150.8,398.7,279.2,356.4],"2568-11":[277.2,212.0,320.3,252.2,355.9,563.8,416.2,529.1,208.6,150.8,393.1,279.2,356.4],"2568-12":[277.3,212.0,319.6,246.3,352.1,543.9,416.2,526.3,208.6,150.8,397.4,279.2,359.3],"2569-01":[276.6,211.3,319.7,245.0,352.1,544.5,426.1,511.9,208.6,150.8,397.4,279.2,379.5],"2569-02":[275.9,211.0,319.7,245.2,351.1,534.3,426.1,509.7,208.6,150.8,397.4,279.2,379.5],"2569-03":[277.6,211.0,329.5,260.5,373.1,716.2,426.1,549.1,208.6,150.8,420.8,307.1,379.5],"2569-04":[285.2,215.3,341.4,276.2,403.6,815.3,428.0,756.1,208.6,159.1,457.2,314.1,379.5],"2569-05":[285.7,215.7,347.2,269.5,406.4,715.9,430.3,703.0,208.6,181.7,448.9,314.1,411.4],"2569-06":[284.7,214.1,348.0,253.1,400.3,703.8,430.3,670.4,208.6,181.7,443.0,314.1,411.4],"2569-07":[282.6,212.4,347.7,244.1,389.0,712.6,430.3,615.2,208.6,181.7,438.9,314.1,411.4],"2569-08":[284.2,212.2,349.3,241.2,378.8,757.6,430.3,641.9,208.6,181.7,434.6,314.1,417.2],"2569-09":[284.9,212.2,351.8,238.9,380.3,809.4,443.5,687.8,208.6,181.7,443.2,314.1,417.2],"2569-10":[287.6,212.8,353.8,240.8,365.0,821.1,443.5,732.5,208.6,181.7,443.2,314.1,417.2]};
+const F={
+ "1.1":["0.25",{I:"0.15",C:"0.10",M:"0.40",S:"0.10"},"งานอาคาร"],
+ "2.1":["0.30",{I:"0.10",E:"0.40",F:"0.20"},"งานดิน"],
+ "2.2":["0.40",{I:"0.20",M:"0.20",F:"0.20"},"งานหินเรียง"],
+ "2.3":["0.45",{I:"0.15",M:"0.10",E:"0.20",F:"0.10"},"งานเจาะระเบิดหิน"],
+ "3.1":["0.30",{A:"0.40",E:"0.20",F:"0.10"},"ผิวทาง PRIME/TACK/SEAL COAT"],
+ "3.2":["0.30",{M:"0.10",A:"0.30",E:"0.20",F:"0.10"},"ผิวทาง SURFACE TREATMENT/SLURRY SEAL"],
+ "3.3":["0.30",{M:"0.10",A:"0.40",E:"0.10",F:"0.10"},"ผิวทาง ASPHALTIC CONCRETE/PENETRATION MACADAM"],
+ "3.4":["0.30",{I:"0.10",C:"0.35",M:"0.10",S:"0.15"},"ผิวถนนคอนกรีตเสริมเหล็ก"],
+ "3.5":["0.35",{I:"0.20",C:"0.15",M:"0.15",S:"0.15"},"ท่อระบายน้ำ คสล. และบ่อพัก"],
+ "3.6":["0.30",{I:"0.10",C:"0.15",M:"0.20",S:"0.25"},"โครงสร้าง คสล. และเขื่อนกันตลิ่ง"],
+ "3.7":["0.25",{I:"0.10",C:"0.05",M:"0.20",S:"0.40"},"โครงสร้างเหล็ก"],
+ "4.1":["0.40",{I:"0.20",C:"0.10",M:"0.10",S:"0.20"},"อาคารชลประทานไม่รวมบานเหล็ก"],
+ "4.2":["0.35",{I:"0.20",C:"0.10",M:"0.10",S:"0.25"},"อาคารชลประทานรวมบานเหล็ก"],
+ "4.3":["0.35",{I:"0.20",G:"0.45"},"บานระบาย TRASHRACK STEEL LINER"],
+ "4.4":["0.25",{I:"0.15",S:"0.60"},"เหล็กเสริมคอนกรีตและ ANCHOR BAR"],
+ "4.5":["0.40",{I:"0.15",C:"0.25",M:"0.20"},"คอนกรีตไม่รวมเหล็กและคอนกรีตดาดคลอง"],
+ "4.6":["0.40",{I:"0.20",M:"0.10",E:"0.20",F:"0.10"},"งานเจาะ"],
+ "5.1.1":["0.50",{I:"0.25",M:"0.25"},"วางท่อ AC/PVC ผู้ว่าจ้างจัดหาท่อ"],
+ "5.1.2":["0.40",{I:"0.10",M:"0.10",AC:"0.40"},"วางท่อ AC ผู้รับจ้างจัดหาท่อ"],
+ "5.1.3":["0.40",{I:"0.10",M:"0.10",PVC:"0.40"},"วางท่อ PVC ผู้รับจ้างจัดหาท่อ"],
+ "5.2.1":["0.40",{I:"0.10",M:"0.15",E:"0.20",F:"0.15"},"วางท่อเหล็กเหนียว/HDPE ผู้ว่าจ้างจัดหาท่อ"],
+ "5.2.2":["0.40",{I:"0.10",M:"0.10",E:"0.10",GIP:"0.30"},"วางท่อเหล็กเหนียว ผู้รับจ้างจัดหา"],
+ "5.2.3":["0.50",{I:"0.10",M:"0.10",PE:"0.30"},"วางท่อ HDPE ผู้รับจ้างจัดหา"],
+ "5.3":["0.40",{I:"0.10",E:"0.15",GIP:"0.35"},"ปรับปรุงอุโมงค์ส่งน้ำ SECONDARY LINING"],
+ "5.4":["0.30",{I:"0.10",C:"0.20",M:"0.05",S:"0.05",PVC:"0.30"},"วางท่อ PVC หุ้มคอนกรีต"],
+ "5.5":["0.25",{I:"0.05",M:"0.05",PVC:"0.65"},"วางท่อ PVC กลบทราย"],
+ "5.6":["0.25",{I:"0.25",GIP:"0.50"},"วางท่อเหล็กอาบสังกะสี"],
+ "5.7.1":["0.60",{I:"0.25",F:"0.15"},"กฟผ. ติดตั้งเสา โครงเหล็กสายส่ง อุปกรณ์สถานีย่อย"],
+ "5.7.2":["0.35",{I:"0.20",C:"0.20",S:"0.10",F:"0.15"},"กฟผ. ฐานรากเสาไฟฟ้า BOUNDARY POST"],
+ "5.7.3":["0.50",{I:"0.20",C:"0.15",S:"0.15"},"กฟผ. ฐานรากอุปกรณ์สถานีย่อย"],
+ "5.8.1":["0.35",{I:"0.15",C:"0.20",S:"0.30"},"กฟผ. เสาเข็มคอนกรีตอัดแรง"],
+ "5.8.2":["0.30",{I:"0.10",C:"0.25",S:"0.35"},"กฟผ. เสาเข็ม CAST IN PLACE"],
+ "5.9.1":["0.80",{I:"0.05",M:"0.10",F:"0.05"},"กฟภ. สายส่ง 69-115 KV ผู้ว่าจ้างจัดหาวัสดุ"],
+ "5.9.2":["0.45",{I:"0.05",M:"0.20",F:"0.05",W:"0.25"},"กฟภ. สายส่ง 69-115 KV ผู้รับจ้างจัดหาวัสดุ"]
+};
+const TH_M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const M_START="2026-02-28", M_END="2026-09-30"; // 28 ก.พ.–30 ก.ย. 2569
+const CHECKS=["ประกาศและสัญญาระบุว่าเป็นสัญญาแบบปรับราคาได้ พร้อมประเภทงานและสูตร","แยกค่างานตามสูตร และหักครุภัณฑ์ ค่ารื้อถอน ไฟฟ้า/ประปาภายในบริเวณออก","เดือนฐานตรงกับวิธีจัดจ้าง (วันเสนอราคาหรือวันต่อรองที่ยุติ ไม่ใช่วันยืนยันราคา)","รายการที่ตกลงราคาต่อหน่วยใหม่ ใช้เดือนที่ตกลงราคาใหม่เป็นฐาน","ตรวจหนังสือขยายเวลาหรืองดค่าปรับ ก่อนตัดสินว่างวดใดล่าช้า","ตรวจหลักฐานว่าความล่าช้าเป็นความผิดของผู้รับจ้าง","ตรวจดัชนีทุกเดือนที่ใช้กับเว็บ สนค. หรือ CUCEM-K","ตรวจว่าเคยได้รับ ±4% แล้วหรือยัง (ขอส่วนต่างหรือขอทั้งสองเกณฑ์)","หักกลบค่าปรับ ค่าเสียหาย ยอดจ่ายเกิน และหลักประกัน","แนบตารางคำนวณ สำเนาสัญญา ใบส่งมอบและตรวจรับทุกงวด","ยื่นต่อหน่วยงานคู่สัญญาภายในกำหนด แล้วเสนอสำนักงบประมาณเห็นชอบ"];
+
+/* ---------- เลขจำนวนเต็ม: ตัดทิ้ง 3 ตำแหน่งทุกขั้น ---------- */
+const toInt=(s,scale)=>Math.round(parseFloat(s)*scale);
+const fmtK=t=>(t/1000).toFixed(3);
+function ratio(it,io){ // floor(it/io, 3 dp) ด้วยเลขจำนวนเต็ม
+  const a=toInt(it,100), b=toInt(io,100); return Math.floor(a*1000/b);
+}
+function calcK(code,io,it){
+  const [a,coef]=F[code]; let k=toInt(a,1000); const lines=[];
+  for(const s in coef){
+    const r=ratio(it[s],io[s]); const c=toInt(coef[s],100); const term=Math.floor(c*r/100);
+    lines.push({s,it:it[s],io:io[s],r,c:coef[s],term}); k+=term;
+  }
+  return {k,lines,a};
+}
+// เงิน = ค่างาน × สัดส่วน × (K − เกณฑ์) คิดเป็นสตางค์ด้วย BigInt ปัดครึ่งขึ้น
+function money(amount,shareP,k,th){ // th เป็นพันส่วน เช่น 40 = 4%
+  const hi=1000+th, lo=1000-th; let d=0;
+  if(k>hi) d=k-hi; else if(k<lo) d=k-lo;
+  if(d===0) return 0;
+  const S=BigInt(Math.round(amount*100)), sh=BigInt(Math.round(shareP*10000)); // 100% = 1,000,000
+  const num=S*sh*BigInt(d); const den=1000000n*1000n;
+  const neg=num<0n; const an=neg?-num:num; let q=an/den; if((an%den)*2n>=den) q+=1n;
+  return Number(neg?-q:q)/100;
+}
+const baht=v=>v.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- วันที่ ---------- */
+const mkey=d=>d?`${+d.slice(0,4)+543}-${d.slice(5,7)}`:"";
+const mname=k=>{if(!k)return"—";const[y,m]=k.split("-");return`${TH_M[+m-1]} ${y}`};
+const dTH=d=>{if(!d)return"—";const[y,m,dd]=d.split("-");return`${+dd} ${TH_M[+m-1]} ${+y+543}`};
+const inMeasure=d=>d&&d>=M_START&&d<=M_END;
+function addDays(d,n){const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+
+/* ---------- สถานะ ---------- */
+const LS="kcheck.v1";
+let uid=1; const nid=()=>"x"+(uid++);
+function sample(){
+  const g1=nid(), g2=nid();
+  return {contract:{name:"ตัวอย่าง — สัญญาจ้างก่อสร้างอาคารและถนน (ตัวเลขสมมุติ)",method:"e-bidding",bid:"2025-12-15",approve:"2026-01-20",sign:"2026-03-10",due:"2026-08-31",had4:false},
+   groups:[{id:g1,name:"อาคาร",parts:[{code:"1.1",share:100}]},{id:g2,name:"ถนนและระบายน้ำ",parts:[{code:"3.4",share:70},{code:"3.5",share:30}]}],
+   rows:[{id:nid(),no:"1",g:g1,date:"2026-04-20",amount:1200000,fault:false},{id:nid(),no:"2",g:g2,date:"2026-06-15",amount:800000,fault:false},
+     {id:nid(),no:"3",g:g1,date:"2026-08-25",amount:1500000,fault:false},{id:nid(),no:"4",g:g1,date:"2026-10-12",amount:900000,fault:true},
+     {id:nid(),no:"5",g:g2,date:"2026-10-28",amount:600000,fault:true}],
+   idxExtra:{},checks:{},sel:null,sample:true};
+}
+function blank(){const g=nid();return{contract:{name:"",method:"e-bidding",bid:"",approve:"",sign:"",due:"",had4:false},groups:[{id:g,name:"กลุ่มงาน 1",parts:[{code:"1.1",share:100}]}],rows:[{id:nid(),no:"1",g,date:"",amount:0,fault:false}],idxExtra:{},checks:{},sel:null,sample:false}}
+let S;
+try{const raw=localStorage.getItem(LS); S=raw?JSON.parse(raw):sample();}catch(e){S=sample()}
+for(const o of [...S.groups,...S.rows]){const n=+String(o.id).slice(1); if(n>=uid) uid=n+1}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function idx(){return {...BASE_IDX,...S.idxExtra}}
+function idxObj(m){const v=idx()[m]; if(!v) return null; const o={}; KEYS.forEach((k,i)=>o[k]=Number.isInteger(v[i])?v[i].toFixed(1):String(v[i])); return o}
+
+/* ---------- ตรรกะ ---------- */
+function baseMonth(){
+  const c=S.contract;
+  if(c.sign && inMeasure(c.sign)){
+    if(c.approve) return {m:mkey(c.approve),why:"ลงนาม "+dTH(c.sign)+" อยู่ในช่วงมาตรการ → ใช้เดือนเห็นชอบราคากลาง (ว 190 ข้อ 2)",tag:"ว 190 ข้อ 2"};
+    return {m:mkey(c.bid),why:"ลงนามในช่วงมาตรการ แต่ยังไม่กรอกวันเห็นชอบราคากลาง จึงใช้เดือนเปิดซองไปก่อน",tag:"ขาดวันเห็นชอบ",warn:true};
+  }
+  if(!c.bid) return {m:"",why:"กรอกวันเปิดซองหรือวันต่อรองราคาที่ยุติ",warn:true,tag:"ยังไม่ครบ"};
+  return {m:mkey(c.bid),why:(c.sign?"ลงนาม "+dTH(c.sign)+" นอกช่วงมาตรการ → ":"")+"ใช้เดือนเปิดซองตามวิธี "+c.method+" (ว 104/2561)",tag:"ปกติ"};
+}
+function evalRow(r,base){
+  const g=S.groups.find(x=>x.id===r.g); const out={parts:[],errs:[],m4:0,m2:0,mUse:0};
+  if(!g){out.errs.push("ยังไม่เลือกกลุ่มงาน");return out}
+  if(!r.date){out.errs.push("ยังไม่กรอกวันส่งงวด");return out}
+  if(!base.m){out.errs.push("ยังไม่มีเดือนฐาน");return out}
+  const sum=g.parts.reduce((a,p)=>a+(+p.share||0),0); if(Math.abs(sum-100)>1e-9) out.errs.push(`สัดส่วนสูตรกลุ่ม "${g.name}" รวม ${sum}% ไม่ใช่ 100%`);
+  const mt=mkey(r.date); out.mt=mt; out.measure=inMeasure(r.date);
+  const due=S.contract.due; out.late=!!(due && r.date>due); out.useMin=out.late&&r.fault; out.me=due?mkey(due):"";
+  const io=idxObj(base.m), it=idxObj(mt), ie=out.useMin?idxObj(out.me):null;
+  if(!io) out.errs.push("ไม่มีดัชนีเดือนฐาน "+mname(base.m));
+  if(!it) out.errs.push("ไม่มีดัชนีเดือนส่งงวด "+mname(mt));
+  if(out.useMin&&!ie) out.errs.push("ไม่มีดัชนีเดือนครบกำหนด "+mname(out.me));
+  if(!io||!it||(out.useMin&&!ie)) return out;
+  for(const p of g.parts){
+    if(!F[p.code]){out.errs.push("ไม่รู้จักสูตร "+p.code);continue}
+    const kt=calcK(p.code,io,it); let ke=null, k=kt.k, src="เดือนส่งจริง";
+    if(out.useMin){ke=calcK(p.code,io,ie); if(ke.k<kt.k){k=ke.k;src="เดือนครบกำหนด"}}
+    const m4=money(r.amount,+p.share,k,40), m2=money(r.amount,+p.share,k,20);
+    out.parts.push({code:p.code,share:+p.share,kt,ke,k,src,m4,m2});
+    out.m4+=m4; out.m2+=m2;
+  }
+  out.m4=Math.round(out.m4*100)/100; out.m2=Math.round(out.m2*100)/100;
+  out.mUse=out.measure?out.m2:out.m4;
+  out.diff=out.measure?Math.round((out.m2-out.m4)*100)/100:0;
+  return out;
+}
+
+/* ---------- แสดงผล ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fillContract(){const c=S.contract;$("c_name").value=c.name;$("c_method").value=c.method;$("c_bid").value=c.bid;$("c_approve").value=c.approve;$("c_sign").value=c.sign;$("c_due").value=c.due;$("c_had4").checked=c.had4}
+function codeOptions(sel){return Object.keys(F).map(k=>`<option value="${k}"${k===sel?" selected":""}>${k} ${esc(F[k][2])}</option>`).join("")}
+function formulaText(code){const[a,c]=F[code];return"K = "+a+" + "+Object.entries(c).map(([s,v])=>`${v} ${s}t/${s}o`).join(" + ")}
+function renderGroups(){
+  $("groups").innerHTML=S.groups.map(g=>{
+    const sum=g.parts.reduce((a,p)=>a+(+p.share||0),0);
+    return `<div class="grp" data-g="${g.id}">
+      <div class="row" style="justify-content:space-between"><input data-k="gname" value="${esc(g.name)}" aria-label="ชื่อกลุ่มงาน" style="max-width:260px;font-weight:600">
+      <span class="chip ${Math.abs(sum-100)<1e-9?"c-up":"c-warn"}">รวม ${sum}%</span>
+      <button class="ghost" data-k="gdel" type="button" title="ลบกลุ่ม">ลบกลุ่ม</button></div>
+      ${g.parts.map((p,i)=>`<div class="part" data-i="${i}">
+        <select data-k="pcode" aria-label="สูตร">${codeOptions(p.code)}</select>
+        <input data-k="pshare" type="number" step="any" min="0" max="100" value="${p.share}" aria-label="สัดส่วน %" style="text-align:right">
+        <button class="ghost" data-k="pdel" type="button" title="ลบสูตร">✕</button>
+        <div class="fdesc mono">${esc(formulaText(p.code))}</div></div>`).join("")}
+      <div><button data-k="padd" type="button">+ เพิ่มสูตรในกลุ่ม</button></div></div>`}).join("");
+}
+function renderBase(b){
+  $("baseBox").innerHTML=`<span>เดือนฐาน o</span><b>${mname(b.m)}</b><span class="chip ${b.warn?"c-warn":"c-info"}">${esc(b.tag)}</span><span class="hint" style="color:inherit">${esc(b.why)}</span>`+(b.m&&!idx()[b.m]?`<span class="chip c-down">ไม่มีดัชนีเดือนนี้</span>`:"");
+}
+let LAST=[];
+function renderTable(base){
+  const gopt=id=>S.groups.map(g=>`<option value="${g.id}"${g.id===id?" selected":""}>${esc(g.name)}</option>`).join("");
+  let t4=0,t2=0,tu=0,tamt=0; LAST=[];
+  const body=S.rows.map(r=>{
+    const e=evalRow(r,base); LAST.push({r,e}); tamt+=+r.amount||0;
+    if(!e.errs.length||e.parts.length){t4+=e.m4;tu+=e.mUse;t2+=e.measure?e.m2:e.m4}
+    const ks=e.parts.map(p=>`${p.code}: <b>${fmtK(p.k)}</b>${p.src!=="เดือนส่งจริง"?" ⁽ᵉ⁾":""}`).join("<br>");
+    const th=!r.date?"":e.measure?`<span class="chip c-info">±2%</span>`:`<span class="chip c-mute">±4%</span>`;
+    const late=e.late?`<label class="row" style="gap:4px"><input type="checkbox" data-k="fault"${r.fault?" checked":""}> ผิดผู้รับจ้าง</label>`:`<span class="hint">ตรงเวลา</span>`;
+    const res=e.errs.length?`<span class="chip c-warn">${esc(e.errs[0])}</span>`:
+      e.mUse>0?`<span class="chip c-up">เพิ่ม</span>`:e.mUse<0?`<span class="chip c-down">เรียกคืน</span>`:`<span class="chip c-mute">ไม่เกินเกณฑ์</span>`;
+    return `<tr data-r="${r.id}" class="click${S.sel===r.id?" sel":""}">
+      <td><input data-k="no" value="${esc(r.no)}" style="width:56px" aria-label="งวด"></td>
+      <td><select data-k="g" aria-label="กลุ่มงาน">${gopt(r.g)}</select></td>
+      <td><input data-k="date" type="date" value="${r.date}" aria-label="วันส่งงวด"></td>
+      <td><input data-k="amount" class="amt" type="text" inputmode="decimal" value="${r.amount?baht(+r.amount):""}" aria-label="ค่างานงวด"></td>
+      <td>${e.mt?mname(e.mt):"—"}</td><td>${th}</td><td>${late}</td>
+      <td class="mono">${ks||"—"}</td>
+      <td class="n">${e.parts.length?baht(e.m4):"—"}</td>
+      <td class="n">${e.parts.length&&e.measure?baht(e.m2):"—"}</td>
+      <td class="n"><b>${e.parts.length?baht(e.mUse):"—"}</b></td>
+      <td>${res}</td>
+      <td><button class="ghost" data-k="rdel" type="button" title="ลบงวด">✕</button></td></tr>`}).join("");
+  $("tbl").innerHTML=`<thead><tr><th>งวด</th><th>กลุ่มงาน</th><th>วันส่งงวด</th><th class="n">ค่างานงวด (บาท)</th><th>เดือน t</th><th>เกณฑ์</th><th>ล่าช้า</th><th>K ที่ใช้</th><th class="n">เกณฑ์ ±4%</th><th class="n">เกณฑ์ ±2%</th><th class="n">ใช้จริง</th><th>ผล</th><th></th></tr></thead>
+   <tbody>${body}</tbody><tfoot><tr><td colspan="3">รวม ${S.rows.length} งวด</td><td class="n">${baht(tamt)}</td><td colspan="4"></td><td class="n">${baht(t4)}</td><td class="n"></td><td class="n">${baht(tu)}</td><td colspan="2"><span class="hint">⁽ᵉ⁾ ใช้ K เดือนครบกำหนด</span></td></tr></tfoot>`;
+  return {t4,tu,tamt};
+}
+function renderSummary(tot){
+  const c=S.contract; let plus=0,minus=0,diff=0,anyM=false,last="";
+  for(const {r,e} of LAST){ if(e.mUse>0)plus+=e.mUse; if(e.mUse<0)minus+=e.mUse; diff+=e.diff||0; if(e.measure)anyM=true; if(r.date&&r.date>last)last=r.date }
+  const claim=c.had4?diff:tot.tu;
+  const tiles=[
+    {main:true,k:c.had4?"ยอดที่ขอเพิ่มได้ (ส่วนต่าง ±2% − ±4%)":"เงินเพิ่ม/ลดสุทธิ (ตามเกณฑ์ที่ใช้)",v:claim,cls:claim>0?"up":claim<0?"down":"",s:c.had4?"ผู้รับจ้างได้ ±4% ไปแล้ว ขอเฉพาะส่วนต่าง":"งวดในช่วงมาตรการคิด ±2% นอกช่วงคิด ±4%"},
+    {k:"ถ้าคิด ±4% ทุกงวด",v:tot.t4,cls:tot.t4>0?"up":tot.t4<0?"down":"",s:"เกณฑ์ปกติ ว 109"},
+    {k:"เงินเรียกคืนรวม",v:minus,cls:minus<0?"down":"",s:minus<0?"หักจากงวดถัดไปหรือหลักประกัน":"ไม่มีงวดที่ต้องเรียกคืน"},
+  ];
+  const dl=anyM?"29 ธ.ค. 2569":"—"; const dl2=last?dTH(addDays(last,90)):"—";
+  $("summary").innerHTML=tiles.map(t=>`<div class="tile${t.main?" main":""}"><span class="k">${t.k}</span><span class="v ${t.cls}">${baht(t.v)}</span><span class="s">${t.s}</span></div>`).join("")+
+   `<div class="tile"><span class="k">กำหนดยื่น</span><span class="v" style="font-size:1.05rem">${dl}</span><span class="s">มาตรการ ±2% (ว 233 ข้อ 1)${last?` · ตามสัญญา 90 วันจากงวดล่าสุด: ${dl2}`:""}</span></div>`;
+}
+function renderDetail(base){
+  const it=LAST.find(x=>x.r.id===S.sel)||LAST[0]; if(!it){$("detail").textContent="ยังไม่มีงวด";$("detailTitle").textContent="";return}
+  const {r,e}=it; $("detailTitle").textContent=`งวด ${r.no} · ส่ง ${dTH(r.date)}`;
+  const L=[]; L.push(`เดือนฐาน o = ${mname(base.m)}   เดือนส่ง t = ${mname(e.mt)}`);
+  L.push(`ค่างานงวด = ${baht(+r.amount||0)} บาท   เกณฑ์ = ${e.measure?"±2% (ส่งในช่วง 28 ก.พ.–30 ก.ย. 2569)":"±4% (ส่งนอกช่วงมาตรการ)"}`);
+  if(e.late) L.push(`ส่งหลังวันครบกำหนด ${dTH(S.contract.due)} · ${r.fault?"ความผิดผู้รับจ้าง → ใช้ K ที่น้อยกว่าระหว่างเดือนครบกำหนดกับเดือนส่งจริง":"ไม่ได้ติ๊กว่าเป็นความผิดผู้รับจ้าง → ใช้ K เดือนส่งจริง"}`);
+  if(e.errs.length) L.push("", "⚠ "+e.errs.join("\n⚠ "));
+  for(const p of e.parts){
+    const show=(lab,res)=>{L.push(`  ${lab}`); for(const x of res.lines) L.push(`    ${x.s.padEnd(3)} ${x.it}/${x.io} = ${fmtK(x.r)}  × ${x.c} = ${fmtK(x.term)}`); L.push(`    K = ${res.a} + ${res.lines.map(x=>fmtK(x.term)).join(" + ")} = ${fmtK(res.k)}`)};
+    L.push("",`สูตร ${p.code} ${F[p.code][2]} · สัดส่วน ${p.share}% → ค่างาน ${baht((+r.amount||0)*p.share/100)} บาท`);
+    show("K เดือนส่งจริง "+mname(e.mt),p.kt);
+    if(p.ke){show("K เดือนครบกำหนด "+mname(e.me),p.ke); L.push(`    ใช้ K ${p.src} = ${fmtK(p.k)}`)}
+    const ln=(th)=>{const hi=1000+th,lo=1000-th; if(p.k>hi) return `เพิ่ม: ${baht((+r.amount||0)*p.share/100)} × (${fmtK(p.k)} − ${fmtK(hi)})`; if(p.k<lo) return `เรียกคืน: ${baht((+r.amount||0)*p.share/100)} × (${fmtK(p.k)} − ${fmtK(lo)})`; return "ไม่เกินเกณฑ์"};
+    L.push(`    ±4% → ${ln(40)} = ${baht(p.m4)}`);
+    L.push(`    ±2% → ${ln(20)} = ${baht(p.m2)}${e.measure?"":"   (ไม่ใช้ เพราะส่งนอกช่วง)"}`);
+  }
+  if(e.parts.length) L.push("",`รวมงวดนี้ใช้จริง = ${baht(e.mUse)} บาท${e.measure?` · ส่วนต่าง ±2% − ±4% = ${baht(e.diff)} บาท`:""}`);
+  $("detail").textContent=L.join("\n");
+}
+function renderIdx(){
+  const I=idx(); const ms=Object.keys(I).sort().reverse();
+  $("idxRange").textContent=`${ms.length} เดือน · ${mname(ms[ms.length-1])} – ${mname(ms[0])}`;
+  $("idxTbl").innerHTML=`<thead><tr><th>เดือน</th>${KEYS.map(k=>`<th class="n">${k}</th>`).join("")}</tr></thead><tbody>`+
+   ms.map(m=>`<tr><td>${mname(m)}${S.idxExtra[m]?' <span class="chip c-info">เพิ่มเอง</span>':""}</td>${I[m].map(v=>`<td class="n">${v.toFixed(1)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+function renderChecks(){$("checks").innerHTML=CHECKS.map((t,i)=>`<label><input type="checkbox" data-c="${i}"${S.checks[i]?" checked":""}> <span>${esc(t)}</span></label>`).join("")}
+function render(full){
+  const b=baseMonth(); renderBase(b);
+  if(full){renderGroups();renderIdx();renderChecks();fillContract()}
+  const tot=renderTable(b); renderSummary(tot); renderDetail(b); save();
+}
+
+/* ---------- เหตุการณ์ ---------- */
+["c_name","c_method","c_bid","c_approve","c_sign","c_due"].forEach(id=>$(id).addEventListener("change",e=>{S.contract[id.slice(2)]=e.target.value;render(false)}));
+$("c_had4").addEventListener("change",e=>{S.contract.had4=e.target.checked;render(false)});
+$("btnSample").onclick=()=>{S=sample();render(true)};
+$("btnClear").onclick=()=>{S=blank();render(true)};
+$("btnAddGroup").onclick=()=>{S.groups.push({id:nid(),name:"กลุ่มงาน "+(S.groups.length+1),parts:[{code:"1.1",share:100}]});render(true)};
+$("btnAddRow").onclick=()=>{const l=S.rows[S.rows.length-1];S.rows.push({id:nid(),no:String(S.rows.length+1),g:l?l.g:S.groups[0]?.id,date:"",amount:0,fault:false});render(false)};
+$("groups").addEventListener("change",e=>{
+  const el=e.target, gEl=el.closest("[data-g]"); if(!gEl)return; const g=S.groups.find(x=>x.id===gEl.dataset.g);
+  const i=+el.closest("[data-i]")?.dataset.i;
+  if(el.dataset.k==="gname") g.name=el.value;
+  if(el.dataset.k==="pcode") g.parts[i].code=el.value;
+  if(el.dataset.k==="pshare") g.parts[i].share=parseFloat(el.value)||0;
+  render(true);
+});
+$("groups").addEventListener("click",e=>{
+  const k=e.target.dataset.k; if(!k)return; const gEl=e.target.closest("[data-g]"); const g=S.groups.find(x=>x.id===gEl.dataset.g);
+  if(k==="padd") g.parts.push({code:"1.1",share:0});
+  else if(k==="pdel"){g.parts.splice(+e.target.closest("[data-i]").dataset.i,1)}
+  else if(k==="gdel"){if(S.groups.length<2)return; S.groups=S.groups.filter(x=>x!==g); S.rows.forEach(r=>{if(r.g===g.id)r.g=S.groups[0].id})}
+  else return; render(true);
+});
+$("tbl").addEventListener("change",e=>{
+  const tr=e.target.closest("[data-r]"); if(!tr)return; const r=S.rows.find(x=>x.id===tr.dataset.r); const k=e.target.dataset.k;
+  if(k==="amount") r.amount=parseFloat(e.target.value.replace(/[^\d.\-]/g,""))||0;
+  else if(k==="fault") r.fault=e.target.checked;
+  else if(k) r[k]=e.target.value;
+  S.sel=r.id; render(false);
+});
+$("tbl").addEventListener("click",e=>{
+  if(e.target.dataset.k==="rdel"){const id=e.target.closest("[data-r]").dataset.r;S.rows=S.rows.filter(x=>x.id!==id);render(false);return}
+  const tr=e.target.closest("tr[data-r]"); if(!tr||e.target.matches("input,select,button"))return; S.sel=tr.dataset.r; render(false);
+});
+$("checks").addEventListener("change",e=>{S.checks[e.target.dataset.c]=e.target.checked;save()});
+$("btnIdx").onclick=()=>{
+  const lines=$("idxPaste").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean); let ok=0,bad=[];
+  for(const ln of lines){const p=ln.split(/[,\t]/).map(s=>s.trim()); const m=p[0];
+    if(!/^25\d\d-(0[1-9]|1[0-2])$/.test(m)||p.length!==14||p.slice(1).some(v=>!(parseFloat(v)>0))){bad.push(ln.slice(0,20));continue}
+    S.idxExtra[m]=p.slice(1).map(Number); ok++}
+  $("idxMsg").textContent=`บันทึก ${ok} เดือน`+(bad.length?` · ข้าม ${bad.length} บรรทัดที่รูปแบบไม่ถูก (ต้องมีเดือน พ.ศ. และดัชนีครบ 13 ตัว)`:"");
+  if(ok)$("idxPaste").value=""; render(true);
+};
+$("btnIdxReset").onclick=()=>{S.idxExtra={};$("idxMsg").textContent="กลับเป็นชุดเดิมแล้ว";render(true)};
+$("btnCopy").onclick=()=>{
+  const b=baseMonth(); const H=["งวด","กลุ่มงาน","วันส่งงวด","ค่างานงวด","เดือนฐาน","เดือนส่ง","เกณฑ์","ล่าช้า/ผิดผู้รับจ้าง","K ที่ใช้","เงิน ±4%","เงิน ±2%","ใช้จริง","หมายเหตุ"];
+  const rows=LAST.map(({r,e})=>[r.no,(S.groups.find(g=>g.id===r.g)||{}).name||"",dTH(r.date),(+r.amount||0).toFixed(2),mname(b.m),mname(e.mt),e.measure?"±2%":"±4%",e.late?(r.fault?"ล่าช้า/ผิด":"ล่าช้า"):"",e.parts.map(p=>p.code+":"+fmtK(p.k)).join(" "),e.m4.toFixed(2),e.measure?e.m2.toFixed(2):"",e.mUse.toFixed(2),e.errs.join("; ")]);
+  const txt=[H,...rows].map(a=>a.join("\t")).join("\n");
+  const done=m=>$("copyMsg").textContent=m;
+  try{navigator.clipboard.writeText(txt).then(()=>done("คัดลอกแล้ว วางใน Excel ได้เลย"),()=>fallback())}catch(err){fallback()}
+  function fallback(){const ta=document.createElement("textarea");ta.value=txt;ta.style.minHeight="120px";$("copyMsg").replaceChildren(ta);ta.select();}
+};
+render(true);
+</script>
+
+<script>
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>

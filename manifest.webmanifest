@@ -1,0 +1,17 @@
+{
+  "name": "เครื่องตรวจค่า K",
+  "short_name": "ตรวจค่า K",
+  "description": "ตรวจและคำนวณเงินเพิ่ม/ลดค่า K รายงวด ตาม ว 109/2532 และมาตรการ ว 190 / ว 233 ปี 2569",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f7",
+  "theme_color": "#1f5f8b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
