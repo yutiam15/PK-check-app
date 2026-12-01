@@ -208,10 +208,10 @@ details[open]{padding-bottom:12px}
       <div class="tagline">DIGITAL AUDIT &amp; GOOD GOVERNANCE</div>
     </div>
   </div>
-  <p class="lead"><b>สัญญาแบบปรับราคาได้ · ว 109/2532 · ว 190 · ว 233 (2569)</b><br>กรอกข้อมูลสัญญา สูตร และงวดงาน เครื่องจะหาเดือนฐาน เลือกเกณฑ์ ±2% หรือ ±4% ตามวันส่งงวด ตรวจงวดล่าช้า และคิดเงินเพิ่มหรือเรียกคืนทีละงวด ทศนิยม 3 ตำแหน่งตัดทิ้งทุกขั้น</p>
+  <p class="lead"><b>สัญญาแบบปรับราคาได้ · ว 109/2532 · ว 190 · ว 233 (2569)</b><br>กรอกข้อมูลสัญญา สูตร และงวดงาน โปรแกรมจะกำหนดเดือนฐาน เลือกเกณฑ์ ±2% หรือ ±4% ตามวันส่งมอบงวด ตรวจสอบงวดที่ล่าช้า และคำนวณเงินเพิ่มหรือเงินเรียกคืนรายงวด โดยใช้ทศนิยม 3 ตำแหน่งแบบตัดทิ้งทุกขั้นตอน</p>
   <div class="actions">
-    <button id="btnSample" type="button">โหลดตัวอย่าง</button>
-    <button id="btnClear" type="button">ล้างเป็นสัญญาใหม่</button>
+    <button id="btnSample" type="button">เปิดข้อมูลตัวอย่าง</button>
+    <button id="btnClear" type="button">เริ่มสัญญาใหม่</button>
     <a class="manbtn" href="manual.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>คู่มือการใช้งาน</a>
   </div>
 </header>
@@ -224,7 +224,7 @@ details[open]{padding-bottom:12px}
 
 <section class="panel">
   <div class="phead"><h2><span class="step">1</span>ข้อมูลสัญญา</h2><span class="sec-label">Contract</span></div>
-  <p class="hint">วันที่กรอกเป็นปฏิทินของเครื่อง แสดงผลเป็น พ.ศ.</p>
+  <p class="hint">กรอกวันที่ตามปฏิทินของอุปกรณ์ ระบบแสดงผลเป็นปีพุทธศักราช</p>
   <div class="grid">
     <label class="f">ชื่อ/เลขที่สัญญา<input id="c_name" type="text"></label>
     <label class="f">วิธีจัดจ้าง
@@ -247,14 +247,14 @@ details[open]{padding-bottom:12px}
 <section class="panel">
   <div class="phead"><h2><span class="step">2</span>กลุ่มงานและสูตรตามสัญญา</h2>
     <button id="btnAddGroup" type="button">+ เพิ่มกลุ่มงาน</button></div>
-  <p class="hint">งานหลายประเภทต้องแยกค่างานตามสูตร ใส่สัดส่วนของแต่ละสูตรในกลุ่มให้รวมได้ 100% · ครุภัณฑ์ ค่ารื้อถอน และไฟฟ้า/ประปาภายในบริเวณไม่คิดค่า K ให้หักออกจากค่างานก่อน</p>
+  <p class="hint">งานหลายประเภทต้องแยกค่างานตามสูตร กำหนดสัดส่วนของแต่ละสูตรในกลุ่มให้รวมเป็นร้อยละ 100 · ครุภัณฑ์ ค่ารื้อถอน และไฟฟ้า/ประปาภายในบริเวณไม่นำมาคำนวณค่า K ให้หักออกจากค่างานก่อน</p>
   <div class="two" id="groups"></div>
 </section>
 
 <section class="panel">
   <div class="phead"><h2><span class="step">3</span>ข้อมูลงวดงานและผลค่า K</h2>
-    <div class="row"><button id="btnAddRow" type="button">+ เพิ่มงวด</button><button id="btnCopy" type="button">คัดลอกตารางไปวาง Excel</button></div></div>
-  <p class="hint">คลิกแถวเพื่อดูการคำนวณทีละบรรทัด · ช่อง "ผิดผู้รับจ้าง" ใช้เมื่อส่งหลังวันครบกำหนดและไม่ได้ขยายเวลาหรืองดค่าปรับ (ใช้ K ที่น้อยกว่า ตาม ว 109 ค ข้อ 5)</p>
+    <div class="row"><button id="btnAddRow" type="button">+ เพิ่มงวด</button><button id="btnCopy" type="button">คัดลอกตารางเพื่อใช้ใน Excel</button></div></div>
+  <p class="hint">เลือกแถวเพื่อแสดงรายละเอียดการคำนวณ · ช่อง "ความล่าช้าเกิดจากผู้รับจ้าง" ใช้กับงวดที่ส่งมอบหลังวันครบกำหนดโดยไม่ได้รับการขยายเวลาหรืองดค่าปรับ (ใช้ K ที่น้อยกว่า ตาม ว 109 ภาคผนวก ค ข้อ 5)</p>
   <div class="tscroll"><table id="tbl"></table></div>
   <div class="msg" id="copyMsg" aria-live="polite"></div>
 </section>
@@ -266,25 +266,25 @@ details[open]{padding-bottom:12px}
 
 <section class="panel">
   <div class="phead"><h2><span class="step">5</span>ดัชนีราคา</h2><span class="hint" id="idxRange"></span></div>
-  <p class="hint">ดัชนีราคาค่า K ของ สนค. ฐาน 2530 = 100 · ควรตรวจกับเว็บ สนค. ก่อนใช้จริง · ใช้ฐานเดียวกันทั้งเดือน o และ t เสมอ · เดือนที่ไม่มีในตาราง เครื่องจะไม่คำนวณและแจ้งให้เติม</p>
+  <p class="hint">ดัชนีราคาค่า K ของ สนค. ฐาน 2530 = 100 · ควรตรวจสอบกับเว็บไซต์ สนค. ก่อนนำไปใช้ · ใช้ฐานเดียวกันทั้งเดือน o และ t เสมอ · หากไม่มีดัชนีของเดือนที่ต้องใช้ โปรแกรมจะไม่คำนวณและแจ้งให้เพิ่มข้อมูล</p>
   <details>
-    <summary>เพิ่มหรือแก้ดัชนีรายเดือน</summary>
-    <p class="hint">วางทีละบรรทัดตามรูปแบบ <span class="mono">เดือน(พ.ศ.),I,C,M,S,G,A,E,F,AC,PVC,GIP,PE,W</span> เช่น <span class="mono">2569-11,288.0,213.0,...</span> เดือนที่ซ้ำจะแทนค่าเดิม</p>
+    <summary>เพิ่มหรือแก้ไขดัชนีรายเดือน</summary>
+    <p class="hint">วางข้อมูลเดือนละหนึ่งบรรทัดตามรูปแบบ <span class="mono">เดือน(พ.ศ.),I,C,M,S,G,A,E,F,AC,PVC,GIP,PE,W</span> เช่น <span class="mono">2569-11,288.0,213.0,...</span> หากเป็นเดือนที่มีอยู่แล้ว ระบบจะแทนที่ค่าเดิม</p>
     <textarea id="idxPaste" aria-label="วางดัชนี"></textarea>
-    <div class="row"><button id="btnIdx" class="pri" type="button">บันทึกดัชนี</button><button id="btnIdxReset" type="button">กลับเป็นชุดเดิมของแฟ้ม</button><span class="msg" id="idxMsg" aria-live="polite"></span></div>
+    <div class="row"><button id="btnIdx" class="pri" type="button">บันทึกดัชนี</button><button id="btnIdxReset" type="button">คืนค่าดัชนีชุดเดิม</button><span class="msg" id="idxMsg" aria-live="polite"></span></div>
   </details>
   <div class="tscroll" style="max-height:340px"><table id="idxTbl"></table></div>
 </section>
 
 <section class="panel">
-  <div class="phead"><h2><span class="step">6</span>รายการตรวจสัญญา</h2><span class="hint">ติ๊กเก็บไว้ในเบราว์เซอร์นี้</span></div>
+  <div class="phead"><h2><span class="step">6</span>รายการตรวจสัญญา</h2><span class="hint">รายการที่ทำเครื่องหมายจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น</span></div>
   <div class="checks" id="checks"></div>
   <h3>ข้อควรระวัง</h3>
   <ul class="notes">
     <li>มาตรการ ±2% ใช้กับงวดที่<b>ส่งมอบ</b> 28 ก.พ.–30 ก.ย. 2569 และเดือนฐานตามวันเห็นชอบราคากลางใช้กับสัญญาที่<b>ลงนาม</b>ในช่วงเดียวกัน ทั้งสองข้อใช้แยกกันได้</li>
     <li>ยื่นขอตามมาตรการ ±2% ต่อหน่วยงานคู่สัญญาภายใน <b>29 ธ.ค. 2569</b> พ้นกำหนดถือว่าสละสิทธิ์ · การเรียกร้องตามสัญญาเดิมยังนับ 90 วันจากงวดสุดท้าย</li>
   </ul>
-  <p class="foot">ผลจากเครื่องนี้เป็นร่างเพื่อตรวจทาน ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ ซึ่งวินิจฉัยเป็นที่สุด</p>
+  <p class="foot">ผลการคำนวณจากโปรแกรมนี้เป็นร่างเพื่อการสอบทาน ผู้มีหน้าที่ต้องตรวจสอบและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ ซึ่งวินิจฉัยเป็นที่สุด</p>
 </section>
 <footer class="app-foot">
   <div class="foot-brand"><img class="foot-logo" src="icons/pk-logo.png" alt="" width="56" height="56"><div><b>โปรแกรมนี้พัฒนาโดย <span style="white-space:nowrap">นายประยุทธ เอี่ยมสร้อย</span></b><span class="role">ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div>
@@ -292,7 +292,7 @@ details[open]{padding-bottom:12px}
     9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>
     โทร. <a href="tel:036507420">0 3650 7420-1</a> · ไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th">sbr@oag.go.th</a></address>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>คู่มือการใช้งาน</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v20 · ปรับปรุง 1 ธ.ค. 2569 · <span id="idxVer">ดัชนี</span></div>
+  <div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v21 · ปรับปรุง 1 ธ.ค. 2569 · <span id="idxVer">ดัชนี</span></div>
 </footer>
 </div>
 
@@ -339,7 +339,7 @@ const F={
 };
 const TH_M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const M_START="2026-02-28", M_END="2026-09-30"; // 28 ก.พ.–30 ก.ย. 2569
-const CHECKS=["ประกาศและสัญญาระบุว่าเป็นสัญญาแบบปรับราคาได้ พร้อมประเภทงานและสูตร","แยกค่างานตามสูตร และหักครุภัณฑ์ ค่ารื้อถอน ไฟฟ้า/ประปาภายในบริเวณออก","เดือนฐานตรงกับวิธีจัดจ้าง (วันเสนอราคาหรือวันต่อรองที่ยุติ ไม่ใช่วันยืนยันราคา)","รายการที่ตกลงราคาต่อหน่วยใหม่ ใช้เดือนที่ตกลงราคาใหม่เป็นฐาน","ตรวจหนังสือขยายเวลาหรืองดค่าปรับ ก่อนตัดสินว่างวดใดล่าช้า","ตรวจหลักฐานว่าความล่าช้าเป็นความผิดของผู้รับจ้าง","ตรวจดัชนีทุกเดือนที่ใช้กับเว็บ สนค. หรือ CUCEM-K","ตรวจว่าเคยได้รับ ±4% แล้วหรือยัง (ขอส่วนต่างหรือขอทั้งสองเกณฑ์)","หักกลบค่าปรับ ค่าเสียหาย ยอดจ่ายเกิน และหลักประกัน","แนบตารางคำนวณ สำเนาสัญญา ใบส่งมอบและตรวจรับทุกงวด","ยื่นต่อหน่วยงานคู่สัญญาภายในกำหนด แล้วเสนอสำนักงบประมาณเห็นชอบ"];
+const CHECKS=["ประกาศและสัญญาระบุว่าเป็นสัญญาแบบปรับราคาได้ พร้อมประเภทงานและสูตร","แยกค่างานตามสูตร และหักครุภัณฑ์ ค่ารื้อถอน ไฟฟ้า/ประปาภายในบริเวณออก","เดือนฐานตรงกับวิธีจัดจ้าง (วันเสนอราคาหรือวันต่อรองที่ยุติ ไม่ใช่วันยืนยันราคา)","รายการที่ตกลงราคาต่อหน่วยใหม่ ใช้เดือนที่ตกลงราคาใหม่เป็นฐาน","ตรวจสอบหนังสือขยายเวลาหรืองดค่าปรับ ก่อนพิจารณาว่างวดใดล่าช้า","ตรวจสอบหลักฐานว่าความล่าช้าเกิดจากผู้รับจ้าง","ตรวจสอบดัชนีทุกเดือนที่ใช้กับเว็บไซต์ สนค. หรือ CUCEM-K","ตรวจสอบว่าผู้รับจ้างเคยได้รับเงินตามเกณฑ์ ±4% หรือไม่ (ยื่นขอเฉพาะส่วนต่าง หรือยื่นขอทั้งสองเกณฑ์)","หักกลบค่าปรับ ค่าเสียหาย ยอดจ่ายเกิน และหลักประกัน","แนบตารางคำนวณ สำเนาสัญญา และเอกสารส่งมอบและตรวจรับทุกงวด","ยื่นต่อหน่วยงานคู่สัญญาภายในกำหนด และเสนอสำนักงบประมาณพิจารณาเห็นชอบ"];
 
 /* ---------- เลขจำนวนเต็ม: ตัดทิ้ง 3 ตำแหน่งทุกขั้น ---------- */
 const toInt=(s,scale)=>Math.round(parseFloat(s)*scale);
@@ -399,15 +399,15 @@ function baseMonth(){
   const c=S.contract;
   if(c.sign && inMeasure(c.sign)){
     if(c.approve) return {m:mkey(c.approve),why:"ลงนาม "+dTH(c.sign)+" อยู่ในช่วงมาตรการ → ใช้เดือนเห็นชอบราคากลาง (ว 190 ข้อ 2)",tag:"ว 190 ข้อ 2"};
-    return {m:mkey(c.bid),why:"ลงนามในช่วงมาตรการ แต่ยังไม่กรอกวันเห็นชอบราคากลาง จึงใช้เดือนเปิดซองไปก่อน",tag:"ขาดวันเห็นชอบ",warn:true};
+    return {m:mkey(c.bid),why:"ลงนามในช่วงมาตรการ แต่ยังไม่ได้ระบุวันเห็นชอบราคากลาง จึงใช้เดือนเปิดซองเป็นการชั่วคราว",tag:"ขาดวันเห็นชอบ",warn:true};
   }
-  if(!c.bid) return {m:"",why:"กรอกวันเปิดซองหรือวันต่อรองราคาที่ยุติ",warn:true,tag:"ยังไม่ครบ"};
+  if(!c.bid) return {m:"",why:"โปรดระบุวันเปิดซองหรือวันต่อรองราคาที่ยุติ",warn:true,tag:"ยังไม่ครบ"};
   return {m:mkey(c.bid),why:(c.sign?"ลงนาม "+dTH(c.sign)+" นอกช่วงมาตรการ → ":"")+"ใช้เดือนเปิดซองตามวิธี "+c.method+" (ว 104/2561)",tag:"ปกติ"};
 }
 function evalRow(r,base){
   const g=S.groups.find(x=>x.id===r.g); const out={parts:[],errs:[],m4:0,m2:0,mUse:0};
-  if(!g){out.errs.push("ยังไม่เลือกกลุ่มงาน");return out}
-  if(!r.date){out.errs.push("ยังไม่กรอกวันส่งงวด");return out}
+  if(!g){out.errs.push("ยังไม่ได้เลือกกลุ่มงาน");return out}
+  if(!r.date){out.errs.push("ยังไม่ได้ระบุวันส่งมอบงวด");return out}
   if(!base.m){out.errs.push("ยังไม่มีเดือนฐาน");return out}
   const sum=g.parts.reduce((a,p)=>a+(+p.share||0),0); if(Math.abs(sum-100)>1e-9) out.errs.push(`สัดส่วนสูตรกลุ่ม "${g.name}" รวม ${sum}% ไม่ใช่ 100%`);
   const mt=mkey(r.date); out.mt=mt; out.measure=inMeasure(r.date);
@@ -418,7 +418,7 @@ function evalRow(r,base){
   if(out.useMin&&!ie) out.errs.push("ไม่มีดัชนีเดือนครบกำหนด "+mname(out.me));
   if(!io||!it||(out.useMin&&!ie)) return out;
   for(const p of g.parts){
-    if(!F[p.code]){out.errs.push("ไม่รู้จักสูตร "+p.code);continue}
+    if(!F[p.code]){out.errs.push("ไม่พบสูตร "+p.code);continue}
     const kt=calcK(p.code,io,it); let ke=null, k=kt.k, src="เดือนส่งจริง";
     if(out.useMin){ke=calcK(p.code,io,ie); if(ke.k<kt.k){k=ke.k;src="เดือนครบกำหนด"}}
     const m4=money(r.amount,+p.share,k,40), m2=money(r.amount,+p.share,k,20);
@@ -467,7 +467,7 @@ function renderTable(base){
     if(!e.errs.length||e.parts.length){t4+=e.m4;tu+=e.mUse;t2+=e.measure?e.m2:e.m4}
     const ks=e.parts.map(p=>`${p.code}: <b>${fmtK(p.k)}</b>${p.src!=="เดือนส่งจริง"?" ⁽ᵉ⁾":""}`).join("<br>");
     const th=!r.date?"":e.measure?`<span class="chip c-info">±2%</span>`:`<span class="chip c-mute">±4%</span>`;
-    const late=e.late?`<label class="row" style="gap:4px"><input type="checkbox" data-k="fault"${r.fault?" checked":""}> ผิดผู้รับจ้าง</label>`:`<span class="hint">ตรงเวลา</span>`;
+    const late=e.late?`<label class="row" style="gap:4px"><input type="checkbox" data-k="fault"${r.fault?" checked":""}> ความล่าช้าเกิดจากผู้รับจ้าง</label>`:`<span class="hint">ตรงเวลา</span>`;
     const res=e.errs.length?`<span class="chip c-warn">${esc(e.errs[0])}</span>`:
       e.mUse>0?`<span class="chip c-up">▲ เงินเพิ่ม</span>`:e.mUse<0?`<span class="chip c-down">▼ เงินลด (เรียกคืน)</span>`:`<span class="chip c-mute">● ไม่ต้องปรับราคา</span>`;
     return `<tr data-r="${r.id}" class="click${S.sel===r.id?" sel":""}">
@@ -491,9 +491,9 @@ function renderSummary(tot){
   for(const {r,e} of LAST){ if(e.mUse>0)plus+=e.mUse; if(e.mUse<0)minus+=e.mUse; diff+=e.diff||0; if(e.measure)anyM=true; if(r.date&&r.date>last)last=r.date }
   const claim=c.had4?diff:tot.tu;
   const tiles=[
-    {main:true,k:c.had4?"ยอดที่ขอเพิ่มได้ (ส่วนต่าง ±2% − ±4%)":"เงินเพิ่ม/ลดสุทธิ (ตามเกณฑ์ที่ใช้)",v:claim,cls:mcls(claim),s:c.had4?"ผู้รับจ้างได้ ±4% ไปแล้ว ขอเฉพาะส่วนต่าง":"งวดในช่วงมาตรการคิด ±2% นอกช่วงคิด ±4%"},
-    {k:"ถ้าคิด ±4% ทุกงวด",v:tot.t4,cls:mcls(tot.t4),s:"เกณฑ์ปกติ ว 109"},
-    {k:"เงินเรียกคืนรวม",v:minus,cls:mcls(minus),s:minus<0?"หักจากงวดถัดไปหรือหลักประกัน":"ไม่มีงวดที่ต้องเรียกคืน"},
+    {main:true,k:c.had4?"ยอดที่ขอเพิ่มได้ (ส่วนต่าง ±2% − ±4%)":"เงินเพิ่ม/ลดสุทธิ (ตามเกณฑ์ที่ใช้)",v:claim,cls:mcls(claim),s:c.had4?"ผู้รับจ้างได้รับเงินตามเกณฑ์ ±4% แล้ว ยื่นขอเฉพาะส่วนต่าง":"งวดที่ส่งมอบในช่วงมาตรการใช้เกณฑ์ ±2% นอกช่วงใช้เกณฑ์ ±4%"},
+    {k:"กรณีใช้เกณฑ์ ±4% ทุกงวด",v:tot.t4,cls:mcls(tot.t4),s:"เกณฑ์ปกติ ว 109"},
+    {k:"เงินเรียกคืนรวม",v:minus,cls:mcls(minus),s:minus<0?"หักจากค่างานงวดถัดไปหรือหลักประกัน":"ไม่มีงวดที่ต้องเรียกเงินคืน"},
   ];
   const dl=anyM?"29 ธ.ค. 2569":"—"; const dl2=last?dTH(addDays(last,90)):"—";
   $("summary").innerHTML=tiles.map(t=>`<div class="tile${t.main?" main "+t.cls:""}"><span class="k">${t.k}</span><span class="v ${t.cls}">${sgn(t.v)}<span class="unit">บาท</span></span><span class="chip status ${t.cls==="up"?"c-up":t.cls==="down"?"c-down":"c-mute"}">${t.cls==="up"?"▲ เงินเพิ่ม":t.cls==="down"?"▼ เงินลด (เรียกคืน)":"● ไม่ต้องปรับราคา"}</span><span class="s">${t.s}</span></div>`).join("")+
@@ -504,7 +504,7 @@ function renderDetail(base){
   const {r,e}=it; $("detailTitle").textContent=`งวด ${r.no} · ส่ง ${dTH(r.date)}`;
   const L=[]; L.push(`เดือนฐาน o = ${mname(base.m)}   เดือนส่ง t = ${mname(e.mt)}`);
   L.push(`ค่างานงวด = ${baht(+r.amount||0)} บาท   เกณฑ์ = ${e.measure?"±2% (ส่งในช่วง 28 ก.พ.–30 ก.ย. 2569)":"±4% (ส่งนอกช่วงมาตรการ)"}`);
-  if(e.late) L.push(`ส่งหลังวันครบกำหนด ${dTH(S.contract.due)} · ${r.fault?"ความผิดผู้รับจ้าง → ใช้ K ที่น้อยกว่าระหว่างเดือนครบกำหนดกับเดือนส่งจริง":"ไม่ได้ติ๊กว่าเป็นความผิดผู้รับจ้าง → ใช้ K เดือนส่งจริง"}`);
+  if(e.late) L.push(`ส่งหลังวันครบกำหนด ${dTH(S.contract.due)} · ${r.fault?"ความล่าช้าเกิดจากผู้รับจ้าง → ใช้ K ที่น้อยกว่าระหว่างเดือนครบกำหนดกับเดือนส่งจริง":"ไม่ได้ระบุว่าความล่าช้าเกิดจากผู้รับจ้าง → ใช้ K เดือนส่งจริง"}`);
   if(e.errs.length) L.push("", "⚠ "+e.errs.join("\n⚠ "));
   for(const p of e.parts){
     const show=(lab,res)=>{L.push(`  ${lab}`); for(const x of res.lines) L.push(`    ${x.s.padEnd(3)} ${x.it}/${x.io} = ${fmtK(x.r)}  × ${x.c} = ${fmtK(x.term)}`); L.push(`    K = ${res.a} + ${res.lines.map(x=>fmtK(x.term)).join(" + ")} = ${fmtK(res.k)}`)};
@@ -513,7 +513,7 @@ function renderDetail(base){
     if(p.ke){show("K เดือนครบกำหนด "+mname(e.me),p.ke); L.push(`    ใช้ K ${p.src} = ${fmtK(p.k)}`)}
     const ln=(th)=>{const hi=1000+th,lo=1000-th; if(p.k>hi) return `เพิ่ม: ${baht((+r.amount||0)*p.share/100)} × (${fmtK(p.k)} − ${fmtK(hi)})`; if(p.k<lo) return `เรียกคืน: ${baht((+r.amount||0)*p.share/100)} × (${fmtK(p.k)} − ${fmtK(lo)})`; return "ไม่เกินเกณฑ์"};
     L.push(`    ±4% → ${ln(40)} = ${baht(p.m4)}`);
-    L.push(`    ±2% → ${ln(20)} = ${baht(p.m2)}${e.measure?"":"   (ไม่ใช้ เพราะส่งนอกช่วง)"}`);
+    L.push(`    ±2% → ${ln(20)} = ${baht(p.m2)}${e.measure?"":"   (ไม่นำมาใช้ เนื่องจากส่งมอบนอกช่วงมาตรการ)"}`);
   }
   if(e.parts.length) L.push("",`รวมงวดนี้ใช้จริง = ${baht(e.mUse)} บาท${e.measure?` · ส่วนต่าง ±2% − ±4% = ${baht(e.diff)} บาท`:""}`);
   $("detail").textContent=L.join("\n");
@@ -570,16 +570,16 @@ $("btnIdx").onclick=()=>{
   for(const ln of lines){const p=ln.split(/[,\t]/).map(s=>s.trim()); const m=p[0];
     if(!/^25\d\d-(0[1-9]|1[0-2])$/.test(m)||p.length!==14||p.slice(1).some(v=>!(parseFloat(v)>0))){bad.push(ln.slice(0,20));continue}
     S.idxExtra[m]=p.slice(1).map(Number); ok++}
-  $("idxMsg").textContent=`บันทึก ${ok} เดือน`+(bad.length?` · ข้าม ${bad.length} บรรทัดที่รูปแบบไม่ถูก (ต้องมีเดือน พ.ศ. และดัชนีครบ 13 ตัว)`:"");
+  $("idxMsg").textContent=`บันทึก ${ok} เดือน`+(bad.length?` · ข้าม ${bad.length} บรรทัดที่รูปแบบไม่ถูกต้อง (ต้องมีเดือน พ.ศ. และดัชนีครบ 13 หมวด)`:"");
   if(ok)$("idxPaste").value=""; render(true);
 };
-$("btnIdxReset").onclick=()=>{S.idxExtra={};$("idxMsg").textContent="กลับเป็นชุดเดิมแล้ว";render(true)};
+$("btnIdxReset").onclick=()=>{S.idxExtra={};$("idxMsg").textContent="คืนค่าดัชนีชุดเดิมแล้ว";render(true)};
 $("btnCopy").onclick=()=>{
-  const b=baseMonth(); const H=["งวด","กลุ่มงาน","วันส่งงวด","ค่างานงวด","เดือนฐาน","เดือนส่ง","เกณฑ์","ล่าช้า/ผิดผู้รับจ้าง","K ที่ใช้","เงิน ±4%","เงิน ±2%","ใช้จริง","หมายเหตุ"];
-  const rows=LAST.map(({r,e})=>[r.no,(S.groups.find(g=>g.id===r.g)||{}).name||"",dTH(r.date),(+r.amount||0).toFixed(2),mname(b.m),mname(e.mt),e.measure?"±2%":"±4%",e.late?(r.fault?"ล่าช้า/ผิด":"ล่าช้า"):"",e.parts.map(p=>p.code+":"+fmtK(p.k)).join(" "),e.m4.toFixed(2),e.measure?e.m2.toFixed(2):"",e.mUse.toFixed(2),e.errs.join("; ")]);
+  const b=baseMonth(); const H=["งวด","กลุ่มงาน","วันส่งงวด","ค่างานงวด","เดือนฐาน","เดือนส่ง","เกณฑ์","ล่าช้า/เกิดจากผู้รับจ้าง","K ที่ใช้","เงิน ±4%","เงิน ±2%","ใช้จริง","หมายเหตุ"];
+  const rows=LAST.map(({r,e})=>[r.no,(S.groups.find(g=>g.id===r.g)||{}).name||"",dTH(r.date),(+r.amount||0).toFixed(2),mname(b.m),mname(e.mt),e.measure?"±2%":"±4%",e.late?(r.fault?"ล่าช้า (เกิดจากผู้รับจ้าง)":"ล่าช้า"):"",e.parts.map(p=>p.code+":"+fmtK(p.k)).join(" "),e.m4.toFixed(2),e.measure?e.m2.toFixed(2):"",e.mUse.toFixed(2),e.errs.join("; ")]);
   const txt=[H,...rows].map(a=>a.join("\t")).join("\n");
   const done=m=>$("copyMsg").textContent=m;
-  try{navigator.clipboard.writeText(txt).then(()=>done("คัดลอกแล้ว วางใน Excel ได้เลย"),()=>fallback())}catch(err){fallback()}
+  try{navigator.clipboard.writeText(txt).then(()=>done("คัดลอกเรียบร้อยแล้ว สามารถวางใน Excel ได้"),()=>fallback())}catch(err){fallback()}
   function fallback(){const ta=document.createElement("textarea");ta.value=txt;ta.style.minHeight="120px";$("copyMsg").replaceChildren(ta);ta.select();}
 };
 render(true);
@@ -605,16 +605,16 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigato
   if(standalone) return;
   const isSamsung=/SamsungBrowser/i.test(ua), isAndroid=/Android/i.test(ua);
   const chromeIntent="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end";
-  if(isSamsung) show('<span>Samsung Internet มักติดตั้งไม่ผ่าน (ระบบป้องกันของ Samsung) · ทางที่ 1: <a href="'+chromeIntent+'">เปิดใน Chrome</a> แล้วกดติดตั้งแอป · ทางที่ 2: เมนู <b>≡</b> ▸ <b>เพิ่มหน้าไปที่</b> ▸ <b>หน้าจอหลัก</b></span>');
-  else if(isLine) show('<span>เปิดจาก LINE ติดตั้งแอปไม่ได้</span><a href="'+self+'?openExternalBrowser=1">เปิดใน '+(isIOS?"Safari":"Chrome")+' เพื่อติดตั้ง</a>');
-  else if(inApp) show('<span>หน้านี้เปิดอยู่ในแอปอื่น ติดตั้งไม่ได้ · กดเมนู ⋯ มุมจอ แล้วเลือก <b>เปิดในเบราว์เซอร์ / Open in Chrome หรือ Safari</b></span>');
+  if(isSamsung) show('<span>Samsung Internet อาจไม่สามารถติดตั้งแอปได้ เนื่องจากระบบป้องกันของ Samsung · ทางที่ 1: <a href="'+chromeIntent+'">เปิดใน Chrome</a> แล้วเลือกติดตั้งแอป · ทางที่ 2: เมนู <b>≡</b> ▸ <b>เพิ่มหน้าไปที่</b> ▸ <b>หน้าจอหลัก</b></span>');
+  else if(isLine) show('<span>หน้านี้เปิดจาก LINE จึงไม่สามารถติดตั้งแอปได้</span><a href="'+self+'?openExternalBrowser=1">เปิดใน '+(isIOS?"Safari":"Chrome")+' เพื่อติดตั้ง</a>');
+  else if(inApp) show('<span>หน้านี้เปิดอยู่ภายในแอปอื่น จึงไม่สามารถติดตั้งได้ · เลือกเมนู ⋯ ที่มุมจอ แล้วเลือก <b>เปิดในเบราว์เซอร์ / Open in Chrome หรือ Safari</b></span>');
   else if(isIOS) show('<span>ติดตั้งบน iPhone/iPad: กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ▸ เลื่อนลงเลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ▸ กด <b>เพิ่ม</b></span>');
   else show('<span>ติดตั้งเป็นแอป: กดเมนู <b>⋮</b> ของเบราว์เซอร์ ▸ <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></span>');
   addEventListener("beforeinstallprompt",e=>{ if(isSamsung) return; e.preventDefault(); deferred=e; closed=false;
-    show('<span>ติดตั้ง "ตรวจสอบค่า K" ไว้ในเครื่อง ใช้ได้โดยไม่ต้องต่อเน็ต</span><button class="pri" type="button" id="btnInstall">ติดตั้งแอป</button>');
+    show('<span>ติดตั้ง "ตรวจสอบค่า K" ไว้ในอุปกรณ์ ใช้งานได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</span><button class="pri" type="button" id="btnInstall">ติดตั้งแอป</button>');
     document.getElementById("btnInstall").onclick=async()=>{ deferred.prompt(); const r=await deferred.userChoice; deferred=null;
-      if(r.outcome==="accepted") show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจสอบค่า K" ที่หน้าจอหลัก</span>'); }; });
-  addEventListener("appinstalled",()=>show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจสอบค่า K" ที่หน้าจอหลัก</span>'));
+      if(r.outcome==="accepted") show('<span>ติดตั้งเรียบร้อยแล้ว ไอคอน "ตรวจสอบค่า K" ที่หน้าจอหลัก</span>'); }; });
+  addEventListener("appinstalled",()=>show('<span>ติดตั้งเรียบร้อยแล้ว ไอคอน "ตรวจสอบค่า K" ที่หน้าจอหลัก</span>'));
 })();
 </script>
 </body>
