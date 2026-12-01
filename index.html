@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8B1E24">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -156,20 +155,6 @@ details[open]{padding-bottom:12px}
 .install .x{position:absolute;top:4px;right:4px;background:transparent;border:0;color:inherit;font-size:1.1rem;min-width:44px;min-height:44px}
 .install b{font-weight:700}
 
-/* ---------- สนับสนุนผู้พัฒนา ---------- */
-.support-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start}
-.support-info{display:flex;flex-direction:column;gap:12px;min-width:0}
-.dev{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.dev img{width:96px;height:auto;border-radius:12px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--gold);background:var(--card)}
-.dev figcaption{font-weight:700;font-size:.82rem;line-height:1.3;max-width:120px;color:var(--navy)}
-.dev figcaption b{display:inline-block;font-weight:700;white-space:nowrap}
-.dev figcaption span{display:block;font-weight:400;font-size:.76rem;color:var(--mute)}
-.dev .manlink{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;font-weight:700;color:var(--primary);text-decoration:none;border:1px solid var(--primary);border-radius:10px;padding:4px 12px}
-.bank{display:grid;gap:8px;background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:10px;padding:12px 14px}
-.bank div{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.bank .bk{font-size:.82rem;color:var(--mute);width:100%}
-.bank .bv{font-weight:700;color:var(--navy)}
-.bank .acct{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:1.3rem;letter-spacing:.04em;user-select:all;color:var(--primary)}
 
 /* ---------- ส่วนท้าย ---------- */
 .app-foot{background:var(--hero-deep);color:var(--hero-mute);border-radius:var(--radius);border-top:3px solid var(--gold);padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -177,11 +162,18 @@ details[open]{padding-bottom:12px}
 .foot-brand .logo{width:42px;height:42px;border-radius:10px}
 .foot-brand .logo svg{width:24px;height:24px}
 .foot-brand b{display:block;color:#FFFFFF;font-size:.98rem}
-.foot-brand span{font-family:var(--f-num);font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:600}
 .app-foot nav{display:flex;flex-wrap:wrap;gap:8px}
 .app-foot nav a{color:#FFFFFF;border:1px solid var(--gold);border-radius:10px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:.9rem}
 .ver{font-family:var(--f-num);font-size:.76rem;color:var(--hero-mute);font-variant-numeric:tabular-nums}
 
+.brand-logo{width:76px;height:76px;flex:none;border-radius:16px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.foot-logo{width:52px;height:52px;flex:none;border-radius:12px;object-fit:contain}
+.foot-brand .role{display:block;font-family:var(--f-body);letter-spacing:0;font-size:.86rem;color:var(--hero-mute);font-weight:400}
+.foot-brand .tag{display:block;font-family:var(--f-num);font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-top:2px}
+.office{font-style:normal;font-size:.86rem;line-height:1.7;color:var(--hero-mute);border-left:3px solid var(--gold);padding-left:12px}
+.office b{display:block;color:#FFFFFF;font-weight:700}
+.office a{color:#FFFFFF;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media (min-width:640px){.brand-logo{width:96px;height:96px}}
 /* ---------- จอกว้างขึ้น ---------- */
 @media (min-width:640px){
   body{font-size:16px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -190,9 +182,7 @@ details[open]{padding-bottom:12px}
   header.top::before{left:26px;right:26px}
   .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile.main{grid-column:1/-1}
-  .dev img{width:120px}
-  .bank .bk{width:auto;min-width:170px}
-  .app-foot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .app-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:14px 24px}.app-foot .ver{grid-column:1/-1}
 }
 @media (min-width:1000px){
   .summary{grid-template-columns:1.6fr 1fr 1fr 1fr}
@@ -211,7 +201,7 @@ details[open]{padding-bottom:12px}
 <div id="installBar" class="install" hidden></div>
 <header class="top">
   <div class="brand">
-    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+    <img class="brand-logo" src="icons/pk-logo.png" alt="PK CHECK APP" width="96" height="96">
     <div>
       <div class="app-code">PK CHECK APP</div>
       <h1>โปรแกรมตรวจสอบค่า K</h1>
@@ -296,37 +286,14 @@ details[open]{padding-bottom:12px}
   </ul>
   <p class="foot">ผลจากเครื่องนี้เป็นร่างเพื่อตรวจทาน ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ ซึ่งวินิจฉัยเป็นที่สุด</p>
 </section>
-<section class="panel support" aria-labelledby="supportTitle">
-  <div class="phead"><h2 id="supportTitle">สนับสนุนผู้พัฒนา</h2></div>
-  <div class="support-row">
-    <figure class="dev">
-    <img src="icons/developer.jpg" alt="ผอ.ประยุทธ เอี่ยมสร้อย" width="140" height="178">
-    <figcaption><b>ผอ.ประยุทธ</b> <b>เอี่ยมสร้อย</b><span>ผู้พัฒนา</span></figcaption>
-    <a class="manlink" href="manual.html">คู่มือการใช้งาน</a>
-  </figure>
-    <div class="support-info">
-  <p class="hint">โปรแกรมนี้ใช้ได้ฟรี หากเห็นว่าเป็นประโยชน์ สามารถโอนเงินเป็นกำลังใจให้ผู้พัฒนาได้ตามจิตศรัทธา</p>
-  <div class="bank">
-    <div><span class="bk">ธนาคาร</span><span class="bv">กรุงไทย สาขาบางปลาสร้อย</span></div>
-    <div><span class="bk">ชื่อบัญชี</span><span class="bv">นายประยุทธ เอี่ยมสร้อย</span></div>
-    <div><span class="bk">เลขที่บัญชี (ออมทรัพย์)</span><span class="bv acct" id="acctNo">228-0-03992-3</span></div>
-  </div>
-  <div class="row"><button id="btnAcct" type="button">คัดลอกเลขบัญชี</button><span class="msg" id="acctMsg" aria-live="polite"></span></div>
-    </div>
-  </div>
-</section>
 <footer class="app-foot">
-  <div class="foot-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span>DIGITAL AUDIT INNOVATION</span></div></div>
+  <div class="foot-brand"><img class="foot-logo" src="icons/pk-logo.png" alt="" width="56" height="56"><div><b>โปรแกรมนี้พัฒนาโดย <span style="white-space:nowrap">นายประยุทธ เอี่ยมสร้อย</span></b><span class="role">ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div>
+  <address class="office"><b>สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</b>
+    9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>
+    โทร. <a href="tel:036507420">0 3650 7420-1</a> · ไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th">sbr@oag.go.th</a></address>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>คู่มือการใช้งาน</a></nav>
-  <div class="ver">เวอร์ชัน 2569.11.28 · kcheck-v18 · ปรับปรุง 28 พ.ย. 2569 · <span id="idxVer">ดัชนี</span></div>
+  <div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v19 · ปรับปรุง 1 ธ.ค. 2569 · <span id="idxVer">ดัชนี</span></div>
 </footer>
-<script>
-document.getElementById("btnAcct").addEventListener("click",()=>{
-  const v="2280039923", m=document.getElementById("acctMsg");
-  const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("acctNo"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="เลือกเลขบัญชีไว้แล้ว กดคัดลอกจากเมนูได้เลย"};
-  try{navigator.clipboard.writeText(v).then(()=>m.textContent="คัดลอกเลขบัญชีแล้ว",sel)}catch(e){sel()}
-});
-</script>
 </div>
 
 <script>

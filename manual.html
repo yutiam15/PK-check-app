@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8B1E24">
 <title>คู่มือ โปรแกรมตรวจสอบค่า K</title>
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
 <style>
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
@@ -54,17 +53,25 @@ pre{background:var(--ivory);border:1px solid var(--border);border-left:4px solid
 .app-foot .ver{font-family:var(--f-num);font-size:.76rem}
 .app-foot .fb{display:flex;gap:12px;align-items:center}.app-foot .logo{width:40px;height:40px}.app-foot .logo svg{width:22px;height:22px}
 @media (min-width:640px){.top{padding:24px 26px;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}.top::before{left:26px;right:26px}.back{align-self:auto}}
+.brand-logo{width:72px;height:72px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.foot-logo{width:48px;height:48px;flex:none;object-fit:contain}
+.app-foot .role{display:block;font-size:.86rem;color:var(--hero-mute)}
+.app-foot .tag{display:block;margin-top:2px}
+.office{font-style:normal;font-size:.86rem;line-height:1.7;border-left:3px solid var(--gold);padding-left:12px;flex:1 1 320px}
+.office b{display:block;color:#FFFFFF}.office a{color:#FFFFFF;text-decoration-color:var(--gold);text-underline-offset:3px}
+.app-foot .ver{flex-basis:100%}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="code">PK CHECK APP · USER MANUAL</div><h1>คู่มือการใช้งาน โปรแกรมตรวจสอบค่า K</h1><p class="by">DIGITAL AUDIT &amp; GOOD GOVERNANCE · ปรับปรุง 28 พ.ย. 2569</p></div></div><a class="back" href="./">← กลับไปที่โปรแกรม</a></header>
+<header class="top"><div class="brand"><img class="brand-logo" src="icons/pk-logo.png" alt="PK CHECK APP" width="80" height="80"><div><div class="code">PK CHECK APP · USER MANUAL</div><h1>คู่มือการใช้งาน โปรแกรมตรวจสอบค่า K</h1><p class="by">DIGITAL AUDIT &amp; GOOD GOVERNANCE · ปรับปรุง 1 ธ.ค. 2569</p></div></div><a class="back" href="./">← กลับไปที่โปรแกรม</a></header>
 <div class="doc">
 <ul class="toc"><li><a href="#เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</a></li><li><a href="#การเปดและตดตง">2. การเปิดและติดตั้ง</a></li><li><a href="#ภาพรวมหนาจอ">3. ภาพรวมหน้าจอ</a></li><li><a href="#ขนตอนใชงานทละขน">4. ขั้นตอนใช้งานทีละขั้น</a></li><li><a href="#ตวอยางการคำนวณ">5. ตัวอย่างการคำนวณ</a></li><li><a href="#หลกการคำนวณ">6. หลักการคำนวณ</a></li><li><a href="#การเกบขอมลและคดลอกไป-excel">7. การเก็บข้อมูลและคัดลอกไป Excel</a></li><li><a href="#ปญหาทพบบอยและวธแก">8. ปัญหาที่พบบ่อยและวิธีแก้</a></li><li><a href="#ขอจำกดและขอควรระวง">9. ข้อจำกัดและข้อควรระวัง</a></li></ul>
 <h2 id="เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</h2>
 <p>โปรแกรมตรวจสอบค่า K ใช้คำนวณเงินเพิ่มหรือเงินเรียกคืนค่างานก่อสร้างรายงวด
 ของสัญญาแบบปรับราคาได้ (ค่า K) โดยคำนวณในเครื่องของผู้ใช้ทั้งหมด ไม่ส่งข้อมูลออกไปที่ใด
-ผู้พัฒนาคือ ผอ.ประยุทธ เอี่ยมสร้อย</p>
+ผู้พัฒนาคือ นายประยุทธ เอี่ยมสร้อย
+ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</p>
 <p><strong>โปรแกรมทำอะไรได้</strong></p>
 <ul>
 <li>หาเดือนฐาน (เดือน o) ให้ตามวิธีจัดจ้างและวันลงนามสัญญา</li>
@@ -189,7 +196,7 @@ Chrome</strong> แล้วติดตั้ง หรือเมนู ≡ �
 </tr>
 <tr class="even">
 <td>ส่วนหัว</td>
-<td>ชื่อโปรแกรม PK CHECK APP บนพื้นแดงเลือดหมู ปุ่มคู่มือการใช้งาน</td>
+<td>โลโก้ PK CHECK APP ชื่อโปรแกรมบนพื้นแดงเลือดหมู ปุ่มคู่มือการใช้งาน</td>
 <td>กด <strong>โหลดตัวอย่าง</strong> หรือ
 <strong>ล้างเป็นสัญญาใหม่</strong></td>
 </tr>
@@ -229,13 +236,8 @@ Chrome</strong> แล้วติดตั้ง หรือเมนู ≡ �
 <td>ติ๊กเมื่อตรวจแล้ว</td>
 </tr>
 <tr>
-<td>สนับสนุนผู้พัฒนา</td>
-<td>ภาพและชื่อผู้พัฒนา ลิงก์คู่มือ เลขบัญชีสำหรับโอนตามจิตศรัทธา</td>
-<td>กด <strong>คัดลอกเลขบัญชี</strong></td>
-</tr>
-<tr>
 <td>ส่วนท้าย</td>
-<td>ชื่อผู้พัฒนา ลิงก์คู่มือ เวอร์ชันโปรแกรม และช่วงดัชนีที่มีในเครื่อง</td>
+<td>ผู้พัฒนา ที่อยู่และช่องทางติดต่อสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี ลิงก์คู่มือ เวอร์ชันโปรแกรม และช่วงดัชนีที่มีในเครื่อง</td>
 <td>กดลิงก์คู่มือ</td>
 </tr>
 </tbody>
@@ -727,7 +729,9 @@ Build (ดัชนีฐาน 28 วันก่อนยื่นซอง) �
 
 <p class="draft">ผลการคำนวณเป็นร่าง โปรดสอบทานความถูกต้องก่อนนำไปใช้จริง ผู้มีหน้าที่ต้องตรวจและลงนาม และต้องเสนอสำนักงบประมาณตรวจและเห็นชอบ</p>
 </div>
-<footer class="app-foot"><div class="fb"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div><div class="ver">เวอร์ชัน 2569.11.28 · kcheck-v18 · ปรับปรุง 28 พ.ย. 2569</div></footer>
+<footer class="app-foot"><div class="fb"><img class="foot-logo" src="icons/pk-logo.png" alt="" width="52" height="52"><div><b>โปรแกรมนี้พัฒนาโดย <span style="white-space:nowrap">นายประยุทธ เอี่ยมสร้อย</span></b><span class="role">ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div>
+<address class="office"><b>สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</b>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. <a href="tel:036507420">0 3650 7420-1</a> · ไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th">sbr@oag.go.th</a></address>
+<div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v19 · ปรับปรุง 1 ธ.ค. 2569</div></footer>
 </div>
 </body>
 </html>
