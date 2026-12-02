@@ -174,6 +174,9 @@ details[open]{padding-bottom:12px}
 .office b{display:block;color:#FFFFFF;font-weight:700}
 .office a{color:#FFFFFF;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 @media (min-width:640px){.brand-logo{width:96px;height:96px}}
+.app-foot nav{justify-content:flex-end}
+.app-foot nav a.pf-link{background:var(--gold);border-color:var(--gold);color:#26364A;font-weight:700}
+.app-foot nav a.pf-link:hover{background:#D8B978}
 /* ---------- จอกว้างขึ้น ---------- */
 @media (min-width:640px){
   body{font-size:16px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -182,7 +185,7 @@ details[open]{padding-bottom:12px}
   header.top::before{left:26px;right:26px}
   .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile.main{grid-column:1/-1}
-  .app-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:14px 24px}.app-foot .ver{grid-column:1/-1}
+  .app-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:14px 24px}.app-foot .ver{grid-column:1/-1}.app-foot nav{grid-column:2;justify-self:end}
 }
 @media (min-width:1000px){
   .summary{grid-template-columns:1.6fr 1fr 1fr 1fr}
@@ -291,8 +294,8 @@ details[open]{padding-bottom:12px}
   <address class="office"><b>สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</b>
     9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>
     โทร. <a href="tel:036507420">0 3650 7420-1</a> · ไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th">sbr@oag.go.th</a></address>
-  <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>คู่มือการใช้งาน</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v21 · ปรับปรุง 1 ธ.ค. 2569 · <span id="idxVer">ดัชนี</span></div>
+  <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>คู่มือการใช้งาน</a><a class="pf-link" href="https://yutiam15.github.io/PF-CHECK-APP/" target="_blank" rel="noopener" title="เปิดในเบราว์เซอร์ (แท็บใหม่)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>โปรแกรมตรวจสอบ Factor F</a></nav>
+  <div class="ver">เวอร์ชัน 2569.12.01 · kcheck-v22 · ปรับปรุง 1 ธ.ค. 2569 · <span id="idxVer">ดัชนี</span></div>
 </footer>
 </div>
 
